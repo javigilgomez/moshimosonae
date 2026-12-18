@@ -1,0 +1,15 @@
+{
+  "name": "moshimosonae",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/gen-modified.mjs && astro build",
+    "og": "python3 scripts/gen-og.py"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13"
+  }
+}

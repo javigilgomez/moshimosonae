@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import { GUIDES, FEATURED, TOOLS } from '../data/site';
+const featured = FEATURED.map((h) => GUIDES.find((g) => g.href === h));
+import Icon from '../components/Icon.astro';
+import GuideCard from '../components/GuideCard.astro';
+import { PLAYBOOKS } from '../data/playbooks';
+import { COMPARISONS } from '../data/gear';
+const topBuy = [{ href: '/guides/car-bousai/', t: '車載防災グッズ完全ガイド' }, ...['best-portable-power-stations', 'best-emergency-toilets', 'best-long-term-water', 'best-emergency-food', 'best-emergency-radios', 'best-cassette-stoves', 'flashlight-lantern'].map((sl) => { const c = COMPARISONS.find((x) => x.slug === sl)!; return { href: '/gear/' + c.slug + '/', t: c.short + 'の選び方・比較' }; })];
+---
+<Base title="もしも備え｜在宅避難と家庭の防災備蓄をわかりやすく" description="地震・台風・停電・断水に備える、日本の家庭のための防災ガイド。7日分の備蓄量がわかる在宅避難シミュレーター、簡易トイレ・防災リュック・ローリングストック・ポータブル電源の選び方をまとめています。">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">家庭の防災・在宅避難ガイド</p>
+        <ul class="trust"><li>公的な目安をもとにした数字</li><li>マンションの在宅避難に対応</li><li>無料シミュレーター</li></ul>
+        <h1>「もしも」の日に、<br />いつもの暮らしを守る備え</h1>
+        <p class="lede"><span class="l-long">大きな地震や台風のあと、自宅が無事なら、多くの家庭にとって一番安心できる場所は「自宅」です。電気・水・トイレが止まっても家族で7日間過ごせるように、必要な量と手順を、落ち着いて、具体的な数字でまとめました。</span><span class="l-short">自宅が無事なら、いちばん安心できる場所は「自宅」。水・トイレ・食事・電気を7日分そろえる方法を、数字でお伝えします。</span></p>
+        <div class="btns"><a class="btn btn-accent" href="/calculator/">わが家の備蓄量を計算する →</a><a class="btn ghost" href="/playbooks/">今起きている時の行動</a></div>
+      </div>
+      <figure class="hero-photo">
+        <img src="/images/mansion-living-bichiku.webp" alt="日当たりのよいマンションのリビング。木の棚に、飲料水の箱、LEDランタン、防災ポーチが整然と置かれている" width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
+      </figure>
+    </div>
+    <div class="wrap">
+      <ul class="badges" aria-label="備えの目安">
+        <li><span class="bi"><Icon name="water" /></span><span><b>水</b><span>1人1日 3L</span></span></li>
+        <li><span class="bi"><Icon name="toilet" /></span><span><b>簡易トイレ</b><span>1人1日 5回分</span></span></li>
+        <li><span class="bi"><Icon name="food" /></span><span><b>非常食</b><span>1人1日 3食</span></span></li>
+        <li><span class="bi"><Icon name="power" /></span><span><b>電源</b><span>スマホ＋明かり＋暑さ・寒さ対策</span></span></li>
+        <li><span class="bi"><Icon name="home" /></span><span><b>備蓄日数</b><span>最低3日分・できれば7日分</span></span></li>
+      </ul>
+    </div>
+  </section>
+  <section class="pb-strip" aria-label="今起きているときの行動ガイド"><div class="wrap"><nav class="pb-chips"><span class="lbl">今まさに起きている方へ：</span>{PLAYBOOKS.map((p) => <a href={'/playbooks/' + p.slug + '/'}>{p.icon} {p.short}</a>)}<a href="/playbooks/">すべて見る →</a></nav></div></section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">はじめての方へ</p>
+      <h2>無理なく始める3ステップ</h2>
+      <p>防災は一度に完璧にしなくて大丈夫です。「今日」「今週末」「1ヶ月」の3段階に分けると、普段の暮らしの中で少しずつ整えられます。</p>
+      <div class="steps">
+        <div class="step"><div class="step-h"><span class="si"><Icon name="today" size={28} /></span><div><p class="kicker">STEP 1</p><b>今日（10分）</b></div></div><ul><li>お住まいの<a href="https://disaportal.gsi.go.jp/" rel="noopener" target="_blank">ハザードマップ</a>で、自宅の浸水・土砂災害リスクを確認</li><li>家族と「災害用伝言ダイヤル171」の使い方を共有</li><li>枕元にスリッパと懐中電灯を置く</li></ul></div>
+        <div class="step"><div class="step-h"><span class="si"><Icon name="weekend" size={28} /></span><div><p class="kicker">STEP 2</p><b>今週末</b></div></div><ul><li><a href="/calculator/">シミュレーター</a>で、わが家に必要な水と簡易トイレの数を確認</li><li>背の高い家具を固定し、寝室の配置を見直す</li><li>防災リュックの中身を一度出して点検</li></ul></div>
+        <div class="step"><div class="step-h"><span class="si"><Icon name="month" size={28} /></span><div><p class="kicker">STEP 3</p><b>1ヶ月かけて</b></div></div><ul><li>ローリングストックで食料と水を7日分に</li><li>簡易トイレを人数×7日分そろえる</li><li>停電時の電源（モバイルバッテリー・ポータブル電源）を用意</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#F3F1EA;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap sim-grid">
+      <div>
+        <p class="kicker">無料ツール</p>
+        <h2>在宅避難・備蓄シミュレーター</h2>
+        <p>大人・子ども・高齢者・ペットの人数、備蓄日数、マンションか戸建てかを選ぶだけ。飲料水（2Lペットボトルの本数）、簡易トイレの回数、食事の数、カセットボンベの本数、停電時の電源容量の目安がすぐにわかり、そのまま印刷できます。</p>
+        <div class="btns"><a class="btn" href="/calculator/">シミュレーターを開く</a></div>
+      </div>
+      <div class="sim-preview mini" id="mini">
+        <div class="sp-h">かんたん試算：人数を選んでみましょう</div>
+        <div class="mini-ctl"><span class="mini-l">家族の人数</span><div class="chips"><button type="button" data-p="1" aria-pressed="false">1人</button><button type="button" data-p="2" aria-pressed="false">2人</button><button type="button" data-p="3" aria-pressed="false">3人</button><button type="button" data-p="4" aria-pressed="true">4人</button><button type="button" data-p="5" aria-pressed="false">5人</button><button type="button" data-p="6" aria-pressed="false">6人</button></div></div>
+        <div class="mini-ctl"><span class="mini-l">備蓄日数</span><div class="chips"><button type="button" data-d="3" aria-pressed="false">3日分</button><button type="button" data-d="7" aria-pressed="true">7日分</button><button type="button" data-pet="1" aria-pressed="false">ペットあり</button></div></div>
+        <p class="mini-cap note"></p>
+        <div class="mini-out" aria-live="polite"></div>
+        <a class="btn btn-accent mini-more" href="/calculator/">住まいも含めて詳しく計算する →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">防災ガイド</p>
+      <h2>まず読んでほしい6つのガイド</h2>
+      <p>全{GUIDES.length}本のガイドから、台風・地震の前にまず読んでほしい6本を選びました。</p>
+      <div class="cards gcards">
+        {featured.map((g) => <GuideCard g={g} />)}
+      </div>
+      <p class="all-link"><a class="btn ghost" href="/guides/">全{GUIDES.length}本の防災ガイドを見る →</a></p>
+    </div>
+  </section>
+
+
+  <section class="section" style="background:#F3F1EA;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap cl-promo">
+      <div>
+        <p class="kicker">新しく追加・印刷OK</p>
+        <h2>印刷して使える防災チェックリスト</h2>
+        <p>持ち出し袋（72時間）、在宅避難・7日間の備蓄、マンション、ペット、車載の5種類。チェックした内容はこの端末に保存され、A4できれいに印刷できます。冷蔵庫に貼って、家族みんなで点検しましょう。</p>
+        <ul aria-label="チェックリストの種類"><li><a href="/checklists/#go-bag">持ち出し袋</a></li><li><a href="/checklists/#home-7days">7日間の備蓄</a></li><li><a href="/checklists/#mansion">マンション</a></li><li><a href="/checklists/#pet">ペット</a></li><li><a href="/checklists/#car">車載</a></li></ul>
+        <div class="btns"><a class="btn btn-accent" href="/checklists/">チェックリストを開く →</a></div>
+      </div>
+      <div class="cl-mock" aria-hidden="true">
+        <div class="sp-h">非常用持ち出し袋（72時間）</div>
+        <p class="note" style="margin:8px 0 0">22項目中 14項目チェック済み</p><span class="meter"><i></i></span>
+        <ul class="cl-list" style="pointer-events:none"><li class="done">飲料水 500mL×3〜6本</li><li class="done">懐中電灯＋予備電池</li><li class="done">携帯トイレ（3日分）</li><li>常備薬とお薬手帳のコピー</li><li>現金（千円札と小銭）</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="kicker">無料ツール</p>
+      <h2>計算する・チェックする・家族で共有する</h2>
+      <p>全{GUIDES.length}本のガイドとあわせて使える、{TOOLS.length}つの無料ツールです。</p>
+      <div class={"tools3" + (TOOLS.length === 4 ? " t4" : "")}>{TOOLS.map((t) => <a class="card tool-card" href={t.href}><span class="si"><Icon name={t.icon} size={26} /></span><span class="card-t">{t.t}</span><span>{t.d}</span><span class="go">使う →</span></a>)}</div>
+    </div>
+  </section>
+
+  <section class="section showcase">
+    <div class="wrap">
+      <p class="kicker">選び方のポイント</p>
+      <h2>まず揃えたい定番アイテム</h2>
+      <p>「何を基準に選べばいいの？」に、家庭で本当に役立つポイントだけをまとめました。選び方の基準と必要数を確認したら、<a href="/gear/">おすすめ防災グッズ</a>で具体的な商品を比べられます。</p>
+      <div class="sc-grid">
+        <div class="sc"><p class="sc-t">保存水（長期保存水）</p><ul><li>1人1日3L × 日数で必要量を計算</li><li>保存期間5〜10年のものを選ぶと入れ替えが楽</li><li>2L × 6本入りケースだと保管しやすい</li></ul><a href="/guides/rolling-stock/">ローリングストックのガイド →</a></div>
+        <div class="sc"><p class="sc-t">簡易トイレ</p><ul><li>1人1日5回 × 人数 × 日数</li><li>凝固剤＋防臭袋のセットを選ぶ</li><li>保存期間と、1回分ずつの個包装かを確認</li></ul><a href="/guides/kani-toilet/">簡易トイレのガイド →</a></div>
+        <div class="sc"><p class="sc-t">カセットコンロ・ボンベ</p><ul><li>ボンベは1人1週間あたり約6本が目安</li><li>ボンベの使用期限は製造から約7年</li><li>安全装置つきのコンロを選ぶ</li></ul><a href="/guides/rolling-stock/">燃料の安全な使い方 →</a></div>
+        <div class="sc"><p class="sc-t">防災リュック</p><ul><li>背負って歩ける重さ（約7〜10kg）に収まる容量</li><li>両手が空くリュック型を選ぶ</li><li>家族の人数分を用意</li></ul><a href="/guides/bousai-ruck/">防災リュックの中身 →</a></div>
+        <div class="sc"><p class="sc-t">ポータブル電源</p><ul><li>容量（Wh）と定格出力（W）を確認</li><li>100V・純正弦波、50Hz/60Hz切り替え</li><li>リン酸鉄（LiFePO4）は安全性と寿命に優れる</li></ul><a href="/guides/portable-power/">ポータブル電源の選び方 →</a></div>
+        <div class="sc"><p class="sc-t">車載防災グッズ</p><ul><li>脱出用ハンマーは運転席から手が届く場所に</li><li>大雪の立ち往生にはスコップ・毛布・カイロ</li><li>渋滞・車中泊用に携帯トイレを人数分</li></ul><a href="/guides/car-bousai/">車載防災グッズの一覧 →</a></div>
+      </div>
+      <p class="kicker" style="margin-top:28px">人気の比較ガイド</p>
+      <ul style="display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:8px 0 0">{topBuy.map((b) => <li><a href={b.href}>{b.t} →</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="trust-h">
+    <div class="wrap prose">
+      <p class="kicker">情報の確認方法</p>
+      <h2 id="trust-h">公的な資料で確かめてから、数字でお伝えします</h2>
+      <ul class="trust-list">
+        <li><strong>公的資料が土台：</strong>首相官邸の防災の手引き、防災庁、気象庁、総務省消防庁、農林水産省の家庭備蓄ガイド、東京都の「東京防災」などを確認し、主要な記事の末尾に参考資料のリンクを載せています。</li>
+        <li><strong>計算方法を公開：</strong>備蓄シミュレーターと電源容量シミュレーターの計算式と前提を、すべて公開しています。</li>
+        <li><strong>日付は正直に：</strong>「最終更新」は、内容を実際に見直した日だけを表示しています。</li>
+      </ul>
+      <p><a class="btn ghost" href="/about/#method">運営について・編集方針を見る →</a></p>
+    </div>
+  </section>
+
+  <section class="section idea">
+    <div class="wrap idea-grid">
+      <figure class="idea-photo"><img src="/images/zaitaku-hinan.webp" alt="畳の部屋の低い木のテーブルに、ペットボトルの水、カセットコンロ、LEDランタン、携帯ラジオが並んでいる" width="1200" height="675" loading="lazy" decoding="async" /></figure>
+      <div>
+        <p class="kicker">もしも備えの考え方</p>
+        <h2>「避難所に行く」だけが避難ではありません</h2>
+        <p>内閣府や多くの自治体は、自宅に倒壊や浸水の危険がない場合、自宅で生活を続ける「在宅避難」を勧めています。避難所は収容人数に限りがあり、プライバシーや感染症の面でも負担が大きいからです。</p>
+        <p>ただし在宅避難には、<strong>水・トイレ・食事・電気を自分で確保する</strong>という前提があります。特に見落とされがちなのがトイレです。もしも備えでは、日本の住まい（マンション・戸建て）の事情に合わせて、この4つを無理なく備える方法をお伝えしていきます。</p>
+        <div class="box tip"><p><strong>まずはここから：</strong><a href="/guides/zaitaku-hinan/">在宅避難の基本ガイド</a>で、自宅にとどまれるかどうかの判断基準を確認しましょう。</p></div>
+      </div>
+    </div>
+  </section>
+  <script is:inline src="/mini.js" defer></script>
+</Base>

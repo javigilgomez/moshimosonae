@@ -1,0 +1,59 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCards from '../../../components/ProductCards.astro';
+import GuideCard from '../../../components/GuideCard.astro';
+import { SITE, GUIDES, pageDates, jpDate } from '../../../data/site';
+import KitPhotos from '../../../components/KitPhotos.astro';
+import { PLAYBOOKS } from '../../../data/playbooks';
+import { COMPARISONS, type Comparison } from '../../../data/gear';
+import { P, productUrl } from '../../../data/products';
+export function getStaticPaths() { return COMPARISONS.map((c) => ({ params: { slug: c.slug }, props: { c } })); }
+const { c } = Astro.props as { c: Comparison };
+const bcls = (b?: string) => b === '迷ったらこれ' ? 'b1' : b === 'コスパ重視' ? 'b2' : b === 'マンション向け' ? 'b3' : 'b4';
+const go = (k: string) => (P[k].asin ? 'Amazonで見る →' : 'Amazonで探す →');
+const dt = pageDates('/gear/' + c.slug + '/');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: c.h1, description: c.description, inLanguage: 'ja', datePublished: dt.pub, dateModified: dt.mod, image: SITE.url + c.og, mainEntityOfPage: SITE.url + '/gear/' + c.slug + '/', author: { '@type': 'Organization', name: SITE.name }, publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png' } } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ja', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const guides = c.guides.map((h) => GUIDES.find((g) => g.href === h)).filter(Boolean);
+const pbs = c.playbooks.map((s) => PLAYBOOKS.find((p) => p.slug === s)).filter(Boolean) as any[];
+const others = COMPARISONS.filter((x) => x.slug !== c.slug);
+---
+<Base title={c.title} description={c.description} og={c.og} type="article" schema={schema} crumbs={[{ name: 'おすすめ防災グッズ', href: '/gear/' }, { name: c.short + 'の比較', href: '/gear/' + c.slug + '/' }]}>
+  <article class="wrap article cmp-page" style="padding-bottom:48px">
+    <header class="art-head">
+      <p class="kicker">徹底比較ガイド・{c.kicker} ・ <time datetime={dt.mod}>最終更新：{jpDate(dt.mod)}</time></p>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lead}</p>
+      <p class="pr-note">※本記事はアフィリエイト広告（PR）を含みます。価格は変動するため掲載していません。最新の価格・在庫はリンク先でご確認ください。</p>
+    </header>
+    <section class="verdict" aria-labelledby="verdict"><p class="verdict-t" id="verdict">この記事の結論</p>
+      <ol>{c.picks.map((p) => <li><span class="vl">{p.label}</span><b>{P[p.key].name}</b><small>{p.reason}</small>{productUrl(P[p.key]) ? <a class="btn sm az-btn" href={productUrl(P[p.key])} rel="sponsored noopener noreferrer" target="_blank">{go(p.key)}</a> : <span class="az-local">ドラッグストア・スーパーで購入できます</span>}</li>)}</ol>
+    </section>
+    <nav class="toc" aria-label="目次"><b>目次</b><ol><li><a href="#table">比較表</a></li><li><a href="#detail">1つずつ詳しく見る</a></li><li><a href="#howto">失敗しない選び方</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
+    <h2 id="table">比較表</h2>
+    <div class="tbl-wrap prose"><table class="cmp-tbl"><thead><tr>{c.cols.map((h) => <th scope="col">{h}</th>)}<th scope="col">リンク</th></tr></thead><tbody>
+      {c.rows.map((r) => <tr><th scope="row">{r.badge && <span class={'gbadge ' + bcls(r.badge)}>{r.badge}</span>}<span class="tn">{P[r.key].name}</span></th>{r.cells.map((x) => <td>{x}</td>)}<td>{productUrl(P[r.key]) ? <a class="az-pill" href={productUrl(P[r.key])} rel="sponsored noopener noreferrer" target="_blank">{go(r.key).replace(' →', '')}</a> : <span class="az-local">ドラッグストア・スーパーで購入できます</span>}</td></tr>)}
+    </tbody></table></div>
+    <p class="note tbl-note">※仕様は2026年12月時点のメーカー・販売ページの表記をもとにしています。購入前にリンク先で最新の仕様をご確認ください。表は横にスクロールできます。</p>
+    <h2 id="detail">1つずつ詳しく見る</h2>
+    {c.details.map((d, i) => <section class="cmp-item" id={'p' + (i + 1)}>
+      <h3>{d.badge && <span class={'gbadge ' + bcls(d.badge)}>{d.badge}</span>}{P[d.key].name}</h3>
+      <p>{d.summary}</p>
+      <div class="pc-grid"><div class="pros"><p class="h">○ よいところ</p><ul>{d.pros.map((x) => <li>{x}</li>)}</ul></div><div class="cons"><p class="h">△ 気になるところ</p><ul>{d.cons.map((x) => <li>{x}</li>)}</ul></div></div>
+      <p class="best"><b>こんな家庭に：</b>{d.best}</p>
+      {productUrl(P[d.key]) ? <a class="btn az-btn" href={productUrl(P[d.key])} rel="sponsored noopener noreferrer" target="_blank">{go(d.key)}</a> : <span class="az-local">ドラッグストア・スーパーで購入できます</span>}
+    </section>)}
+    <KitPhotos />
+    <h2 id="howto">失敗しない選び方</h2>
+    <div class="prose">{c.howto.map((h) => <><h3>{h.h}</h3><p>{h.p}</p></>)}</div>
+    {c.sections && c.sections.map((x) => <><h2>{x.h}</h2><div class="prose" set:html={x.html} /></>)}
+    {c.slug === "best-portable-power-stations" && <div class="box tip no-print"><p><strong>わが家に必要な容量を計算：</strong>使う家電と停電日数を選ぶだけで、必要なWhと容量クラスがわかる<a href="/power-simulator/">停電時のポータブル電源・容量シミュレーター</a>をご利用ください。水・トイレまで含めた備蓄量は<a href="/calculator/">備蓄シミュレーター</a>で計算できます。</p></div>}
+    <ProductCards keys={c.extra} title="あわせて備えたいもの（Amazon.co.jp）" />
+    <section class="prose faq"><h2 id="faq">よくある質問</h2>{c.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+    <section class="related"><h2>関連する防災ガイド</h2><div class="cards gcards">{guides.map((g) => <GuideCard g={g} />)}</div></section>
+    <nav class="pb-chips" aria-label="今起きているときの行動ガイド"><span class="lbl">もしもの時は：</span>{pbs.map((o) => <a href={'/playbooks/' + o.slug + '/'}>{o.icon} {o.short}</a>)}<a href="/playbooks/">行動ガイド一覧</a></nav>
+    <nav class="pb-chips" aria-label="ほかの比較ガイド"><span class="lbl">ほかの比較：</span>{others.map((o) => <a href={'/gear/' + o.slug + '/'}>{o.icon} {o.short}</a>)}<a href="/gear/">防災グッズ一覧へ</a><a href="/guides/">防災ガイド一覧へ</a></nav>
+  </article>
+</Base>

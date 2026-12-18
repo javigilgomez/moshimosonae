@@ -1,0 +1,89 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+const faq = [
+  { q: '災害用伝言ダイヤル171は、いつでも使えますか？', a: '大規模な災害が発生したときに提供されます。ふだんは、毎月1日・15日、正月三が日、防災週間（8月30日〜9月5日）、防災とボランティア週間（1月15日〜21日）に体験利用ができます。家族で一度、試しておきましょう。' },
+  { q: '遠方の親戚に連絡の中継役を頼む理由は？', a: '大きな災害のとき、被災地の中では電話がつながりにくくなる一方で、被災地の外へ電話をかけるほうが比較的つながりやすいとされています。遠方の人を中継点にして、家族がそれぞれ連絡すれば、情報を集めやすくなります。' },
+  { q: '子どもが学校にいる時間に災害が起きたらどうなりますか？', a: '学校には、災害時の引き取りルールや連絡方法があります。引き取りに行くべきか、学校で待機するのかを、事前に確認しておきましょう。保護者への連絡手段（メール・アプリなど）の登録も必要です。' },
+  { q: '「避難場所」と「避難所」は同じですか？', a: '違います。「指定緊急避難場所」は、災害の危険から命を守るために一時的に逃げる場所（公園や高台など）です。「指定避難所」は、自宅に戻れない人が一定期間生活する場所（学校や体育館など）です。災害の種類によって、使える場所が異なります。' },
+];
+const toc = [{ id: 'why', t: 'なぜ「事前に決める」のか' }, { id: 'means', t: '連絡手段の優先順位' }, { id: '171', t: '171の使い方' }, { id: 'places', t: '集合場所・避難場所の決め方' }, { id: 'card', t: '家族の防災連絡カードをつくる' }, { id: 'checklist', t: '家族会議のチェックリスト' }];
+---
+<Guide title="家族の安否確認・避難連絡カード｜集合場所と連絡手段を決めておく" h1="家族の安否確認・避難連絡カード：集合場所と連絡手段を決めておく" description="災害時に家族とどう連絡し、どこに集まるか。災害用伝言ダイヤル171の使い方、集合場所の決め方、そのまま印刷できる「家族の防災連絡カード」の作成ツールをまとめました。" og="/og/guides-family-contact-plan.png" read="8分" faq={faq} toc={toc}>
+  <p>災害が起きたとき、家族が同じ場所にいるとは限りません。仕事、学校、買い物。<strong>離れていても、お互いの無事を確かめられる仕組み</strong>を、事前に決めておくことが大切です。ここでは、連絡手段と集合場所の決め方、そして印刷できる連絡カードの作り方をご紹介します。</p>
+
+  <h2 id="why">なぜ「事前に決める」のか</h2>
+  <ul>
+    <li>大規模災害の直後は、電話が集中して<strong>つながりにくく</strong>なります。</li>
+    <li>スマホの電池が切れたり、通信障害が起きたりすることもあります。</li>
+    <li>混乱の中で話し合うのは難しいため、<strong>平常時に決めて、紙に書いておく</strong>のが効果的です。</li>
+  </ul>
+
+  <h2 id="means">連絡手段の優先順位</h2>
+  <div class="tbl"><table>
+    <tr><th>順位</th><th>手段</th><th>特徴</th></tr>
+    <tr><td>1</td><td>災害用伝言ダイヤル「171」【必須】</td><td>固定電話・携帯電話から音声で録音・再生。電話番号をキーにする</td></tr>
+    <tr><td>2</td><td>災害用伝言板（web171・携帯各社）</td><td>文字で登録・確認。スマホで手軽に使える【おすすめ】</td></tr>
+    <tr><td>3</td><td>SNS・LINEなどのメッセージ</td><td>通話よりつながりやすいことがある。既読で無事を伝えられる</td></tr>
+    <tr><td>4</td><td>遠方の親戚・知人を中継点に</td><td>被災地の外へかけるほうがつながりやすい【おすすめ】</td></tr>
+    <tr><td>5</td><td>紙のメモ（自宅の玄関・集合場所）</td><td>電波がなくても使える</td></tr>
+  </table></div>
+
+  <h2 id="171">171の使い方</h2>
+  <div class="tbl"><table>
+    <tr><th>操作</th><th>手順</th></tr>
+    <tr><td>伝言を録音する</td><td>171 → 1 → 自宅などの電話番号（市外局番から）→ 伝言を録音（30秒以内）</td></tr>
+    <tr><td>伝言を聞く</td><td>171 → 2 → 相手の電話番号（市外局番から）→ 伝言を再生</td></tr>
+  </table></div>
+  <div class="box tip"><p><strong>決めておくこと：</strong>「どの番号に録音するか」を家族で1つに決めておきます（例：自宅の固定電話、または遠方の祖父母の番号）。体験利用日は、毎月1日・15日、正月三が日、防災週間、防災とボランティア週間です。</p></div>
+
+  <h2 id="places">集合場所・避難場所の決め方</h2>
+  <div class="tbl"><table>
+    <tr><th>段階</th><th>場所の例</th><th>決めるときのポイント</th></tr>
+    <tr><td>① 家の外の集合場所</td><td>家の前、近くの公園・電柱の前</td><td>建物から出た後にまず集まる場所</td></tr>
+    <tr><td>② 第一の避難場所</td><td>近くの指定緊急避難場所（公園・学校の校庭など）</td><td>ハザードマップで、災害の種類ごとに確認する</td></tr>
+    <tr><td>③ 第二の避難場所・避難所</td><td>指定避難所（学校の体育館など）、親戚の家</td><td>第一の場所が使えない場合に備える</td></tr>
+  </table></div>
+  <ul>
+    <li>職場・学校から自宅までの<strong>帰宅ルート</strong>と、途中の避難場所も確認しておく。</li>
+    <li>子どもの学校・保育園の<strong>引き取りルール</strong>を確認する。</li>
+    <li>災害の種類（地震・洪水・津波）によって、向かう場所が変わることも家族で共有する。</li>
+  </ul>
+
+  <h2 id="card">家族の防災連絡カードをつくる</h2>
+  <p>下の項目を入力すると、右側にカードが表示されます。入力内容は<strong>この端末のブラウザ内だけ</strong>に保存されます。「印刷する」で、A4用紙に印刷できます（財布に入れられるミニカード付き）。</p>
+  <div class="cardgen" id="cardgen">
+    <div class="panel no-print">
+      <p class="cg-h">家族の名前と連絡先・メモ</p>
+      <div class="cg-row"><input type="text" id="cg-n1" placeholder="例：山田 太郎" aria-label="家族1の名前" /><input type="text" id="cg-m1" placeholder="電話番号・勤務先など" aria-label="家族1のメモ" /></div>
+      <div class="cg-row"><input type="text" id="cg-n2" placeholder="例：山田 花子" aria-label="家族2の名前" /><input type="text" id="cg-m2" placeholder="電話番号・学校など" aria-label="家族2のメモ" /></div>
+      <div class="cg-row"><input type="text" id="cg-n3" placeholder="家族3の名前" aria-label="家族3の名前" /><input type="text" id="cg-m3" placeholder="メモ" aria-label="家族3のメモ" /></div>
+      <div class="cg-row"><input type="text" id="cg-n4" placeholder="家族4の名前" aria-label="家族4の名前" /><input type="text" id="cg-m4" placeholder="メモ" aria-label="家族4のメモ" /></div>
+      <div class="cg-row"><input type="text" id="cg-n5" placeholder="家族5の名前" aria-label="家族5の名前" /><input type="text" id="cg-m5" placeholder="メモ" aria-label="家族5のメモ" /></div>
+      <p class="cg-h">集合場所・避難場所</p>
+      <div class="cg-f"><label for="cg-meet">家を出た時の集合場所</label><input type="text" id="cg-meet" placeholder="例：マンションの正面入口" /></div>
+      <div class="cg-row"><div class="cg-f"><label for="cg-s1">第一の避難場所</label><input type="text" id="cg-s1" placeholder="例：〇〇公園" /></div><div class="cg-f"><label for="cg-s1a">住所・目印</label><input type="text" id="cg-s1a" placeholder="例：〇〇町1-2-3" /></div></div>
+      <div class="cg-row"><div class="cg-f"><label for="cg-s2">第二の避難場所</label><input type="text" id="cg-s2" placeholder="例：〇〇小学校体育館" /></div><div class="cg-f"><label for="cg-s2a">住所・目印</label><input type="text" id="cg-s2a" placeholder="住所・目印" /></div></div>
+      <p class="cg-h">連絡先</p>
+      <div class="cg-row"><div class="cg-f"><label for="cg-rn">遠方の連絡先（名前）</label><input type="text" id="cg-rn" placeholder="例：大阪の祖母" /></div><div class="cg-f"><label for="cg-rt">電話番号</label><input type="tel" id="cg-rt" placeholder="090-0000-0000" inputmode="tel" /></div></div>
+      <div class="cg-f"><label for="cg-pn">171で録音する電話番号</label><input type="tel" id="cg-pn" placeholder="例：03-0000-0000" inputmode="tel" /></div>
+      <div class="cg-f"><label for="cg-memo">持病・アレルギー・薬など</label><textarea id="cg-memo" placeholder="家族ごとに簡単に（例：花子 ─ 卵アレルギー）"></textarea></div>
+      <div class="btns"><button type="button" class="btn btn-accent" id="cg-print">カードを印刷する</button><button type="button" class="btn light" id="cg-clear">入力を消す</button><a class="btn dl" href="/pdf/family-contact-card-blank-jp.pdf" download>手書き用 PDFをダウンロード</a></div>
+    </div>
+    <div id="card-preview" aria-live="polite"></div>
+  </div>
+  <div class="box"><p><strong>カードの使い方：</strong>A4に印刷して家の目立つ場所に貼り、財布用のミニカードは切り取って各自が持ち歩きましょう。内容は年に1〜2回、見直します。</p></div>
+
+  <h2 id="checklist">家族会議のチェックリスト</h2>
+  <ul class="check">
+    <li>災害用伝言ダイヤル171を、体験利用日に家族全員で試した</li>
+    <li>171で録音する電話番号（1つ）を決めた</li>
+    <li>遠方の連絡先（中継役）に、事前にお願いした</li>
+    <li>家の外の集合場所を決めた</li>
+    <li>第一・第二の避難場所を、ハザードマップで確認した</li>
+    <li>子どもの学校・保育園の引き取りルールを確認した</li>
+    <li>職場・学校から自宅までの帰宅ルートを確認した</li>
+    <li>「家族の防災連絡カード」を印刷して、財布に入れた</li>
+    <li>スマホの緊急連絡先（ICE）に家族の名前を登録した</li>
+  </ul>
+  <script is:inline src="/contact-card.js" defer></script>
+</Guide>

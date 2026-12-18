@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GUIDES } from '../../data/site';
+import GuideCard from '../../components/GuideCard.astro';
+import { P, productUrl } from '../../data/products';
+const u = (k: string) => productUrl(P[k]);
+const rel = ['/guides/bousai-ruck/', '/guides/zaitaku-hinan/', '/guides/mansion-bousai/', '/guides/pet-bousai/', '/guides/car-bousai/', '/guides/evacuation-shelter-kit/'].map((h) => GUIDES.find((g) => g.href === h));
+const faq = [
+  { q: 'チェックした内容はどこに保存されますか？', a: 'お使いの端末のブラウザ（localStorage）にだけ保存されます。サーバーには送信されません。別の端末やブラウザでは、最初からの状態になります。' },
+  { q: '印刷するときのおすすめ設定は？', a: '用紙サイズはA4、向きは縦がおすすめです。「このリストを印刷する」ボタンを押すと、メニューやフッターを省いた、表示中のリストだけが印刷されます。冷蔵庫や防災リュックに貼って、年に2回の点検に使いましょう。' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: '印刷して使える防災チェックリスト一覧', inLanguage: 'ja', url: 'https://moshimosonae.com/checklists/' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ja', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="印刷して使える防災チェックリスト一覧（持ち出し袋・7日間備蓄・マンション・ペット・車載）" description="非常用持ち出し袋（72時間）、在宅避難・7日間の備蓄、マンション防災、ペット防災、車載防災の5種類のチェックリスト。チェックの進み具合はこの端末に保存され、A4でそのまま印刷できます。" og="/og/checklists.png" crumbs={[{ name: '防災チェックリスト', href: '/checklists/' }]} schema={schema}>
+  <section class="wrap section cl-page" style="padding-top:24px">
+    <div class="cl-intro no-print">
+      <p class="kicker">無料ツール・印刷OK</p>
+      <h1>印刷して使える防災チェックリスト一覧</h1>
+      <p class="lede">日本の家庭で必要になる5つの場面ごとに、備えをチェックできます。チェックはこの端末に自動で保存され、「このリストを印刷する」でA4にきれいに印刷できます。A4のPDFは全8種類をダウンロードできます。年に2回、<strong>防災の日（9月1日）と防災とボランティアの日（1月17日）</strong>に見直すのがおすすめです。</p>
+    </div>
+    <div class="dl-row no-print" aria-label="A4 PDFをダウンロード"><a class="btn dl" href="/pdf/72h-go-bag-jp.pdf" download>持ち出し袋 PDFをダウンロード</a><a class="btn dl" href="/pdf/7-day-home-stockpile-jp.pdf" download>7日間備蓄 PDFをダウンロード</a><a class="btn dl" href="/pdf/mansion-bousai-jp.pdf" download>マンション防災 PDFをダウンロード</a><a class="btn dl" href="/pdf/pet-bousai-jp.pdf" download>ペット防災 PDFをダウンロード</a><a class="btn dl" href="/pdf/family-contact-card-blank-jp.pdf" download>家族の連絡カード PDFをダウンロード</a><a class="btn dl" href="/pdf/mansion-earthquake-checklist.pdf" download>マンション地震対策 PDFをダウンロード</a><a class="btn dl" href="/pdf/typhoon-flood-checklist.pdf" download>台風・水害 PDFをダウンロード</a><a class="btn dl" href="/pdf/pet-disaster-checklist.pdf" download>ペット防災（詳細版） PDFをダウンロード</a></div>
+    <p class="pr-note cl-prnote no-print">※一部の項目に「Amazonで見る」リンク（アフィリエイト広告・PR）を掲載しています。詳しくは<a href="/disclosure/">広告・アフィリエイト表記</a>をご覧ください。</p>
+    <div class="cl-tabs no-print" role="tablist" aria-label="チェックリストの種類">
+      <button type="button" class="cl-tab" role="tab" id="tab-go-bag" aria-controls="go-bag" aria-selected="true" data-t="go-bag">持ち出し袋<span class="cl-tp" data-pc="go-bag">0%</span></button>
+      <button type="button" class="cl-tab" role="tab" id="tab-home-7days" aria-controls="home-7days" aria-selected="false" data-t="home-7days">7日間の備蓄<span class="cl-tp" data-pc="home-7days">0%</span></button>
+      <button type="button" class="cl-tab" role="tab" id="tab-mansion" aria-controls="mansion" aria-selected="false" data-t="mansion">マンション<span class="cl-tp" data-pc="mansion">0%</span></button>
+      <button type="button" class="cl-tab" role="tab" id="tab-pet" aria-controls="pet" aria-selected="false" data-t="pet">ペット<span class="cl-tp" data-pc="pet">0%</span></button>
+      <button type="button" class="cl-tab" role="tab" id="tab-car" aria-controls="car" aria-selected="false" data-t="car">車載<span class="cl-tp" data-pc="car">0%</span></button>
+    </div>
+
+    <section class="cl-sec" id="go-bag" role="tabpanel" aria-labelledby="tab-go-bag" data-key="go-bag">
+      <div class="cl-head">
+        <div><p class="kicker">チェックリスト 1／5</p><h2>非常用持ち出し袋（72時間）</h2><p class="cl-lead">家から避難するときに背負って持ち出す、最初の3日間をしのぐための袋です。重さの目安は成人男性で約10kg、女性・高齢者で約7kg。</p></div>
+      </div>
+      <div class="cl-bar no-print"><span class="cl-prog">0項目中 0項目チェック済み</span><span class="meter"><i></i></span><b class="cl-pct">0%</b><button type="button" class="btn sm" data-a="print">このリストを印刷する</button><a class="btn sm dl" href="/pdf/72h-go-bag-jp.pdf" download>PDFをダウンロード</a><button type="button" class="btn sm light" data-a="reset">リセット</button></div>
+      <p class="print-only cl-pmeta">もしも備え｜moshimosonae.com/checklists/　点検日：　　年　　月　　日</p>
+      <div class="cl-groups">
+        <div class="cl-g"><h3>水・食料</h3><ul class="cl-list"><li>飲料水 500mL×3〜6本</li><li>そのまま食べられる非常食（3日分）</li><li>栄養補助食品・飴・チョコレート</li><li>スプーン・紙コップ・ラップ</li></ul></div>
+        <div class="cl-g"><h3>明かり・情報</h3><ul class="cl-list"><li>懐中電灯またはヘッドライト＋予備電池<a class="az-pill" href={u('headlight')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>モバイルバッテリー（PSEマーク付き）と充電ケーブル<a class="az-pill" href={u('anker-zolo')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>携帯ラジオ<a class="az-pill" href={u('pana-radio')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>ホイッスル（笛）<a class="az-pill" href={u('whistle')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li></ul></div>
+        <div class="cl-g"><h3>衛生・トイレ</h3><ul class="cl-list"><li>携帯トイレ（1人1日5回×3日分）<a class="az-pill" href={u('keitai-toilet')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>ウェットティッシュ・ティッシュ</li><li>マスク・手指消毒</li><li>歯ブラシ・口腔ケアシート</li><li>生理用品・おむつ（必要な人）</li></ul></div>
+        <div class="cl-g"><h3>身を守る・着替え</h3><ul class="cl-list"><li>軍手・革手袋</li><li>雨具（ポンチョ）<a class="az-pill" href={u('poncho')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>アルミブランケット<a class="az-pill" href={u('blanket')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>着替え・下着・靴下（1組）</li><li>タオル</li></ul></div>
+        <div class="cl-g"><h3>貴重品・薬</h3><ul class="cl-list"><li>現金（千円札と小銭）</li><li>身分証・保険証のコピー</li><li>常備薬3日分とお薬手帳のコピー</li><li>家族の連絡先メモ（防災連絡カード）</li><li>メガネ・補聴器などの予備</li></ul></div>
+      </div>
+    </section>
+
+    <section class="cl-sec" id="home-7days" role="tabpanel" aria-labelledby="tab-home-7days" data-key="home-7days" hidden>
+      <div class="cl-head">
+        <div><p class="kicker">チェックリスト 2／5</p><h2>在宅避難・7日間の備蓄</h2><p class="cl-lead">自宅が安全なときに、電気・ガス・水道が止まっても家族で7日間暮らすための備えです。量は備蓄シミュレーターで計算できます。</p></div>
+      </div>
+      <div class="cl-bar no-print"><span class="cl-prog">0項目中 0項目チェック済み</span><span class="meter"><i></i></span><b class="cl-pct">0%</b><button type="button" class="btn sm" data-a="print">このリストを印刷する</button><a class="btn sm dl" href="/pdf/7-day-home-stockpile-jp.pdf" download>PDFをダウンロード</a><button type="button" class="btn sm light" data-a="reset">リセット</button></div>
+      <p class="print-only cl-pmeta">もしも備え｜moshimosonae.com/checklists/　点検日：　　年　　月　　日</p>
+      <div class="cl-groups">
+        <div class="cl-g"><h3>水</h3><ul class="cl-list"><li>飲料水 1人1日3L×7日分<a class="az-pill" href={u('kouga-water')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>浴槽に水をためる習慣（生活用水）</li><li>給水袋・ポリタンク<a class="az-pill" href={u('water-bag')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li></ul></div>
+        <div class="cl-g"><h3>食料</h3><ul class="cl-list"><li>主食（パックご飯・アルファ米・乾麺）7日分<a class="az-pill" href={u('onishi-10')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>缶詰・レトルトのおかず</li><li>野菜ジュース・果物の缶詰</li><li>調味料・お菓子・嗜好品</li></ul></div>
+        <div class="cl-g"><h3>トイレ・衛生</h3><ul class="cl-list"><li>簡易トイレ 1人1日5回×7日分<a class="az-pill" href={u('bos-toilet')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>45Lゴミ袋・消臭袋</li><li>ウェットティッシュ・体拭きシート</li><li>ラップ・紙皿・紙コップ</li></ul></div>
+        <div class="cl-g"><h3>熱源・電気・明かり</h3><ul class="cl-list"><li>カセットコンロ<a class="az-pill" href={u('iwatani-stove')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>カセットボンベ 1人1週間約6本<a class="az-pill" href={u('iwatani-gas9')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>LEDランタン（部屋数分）<a class="az-pill" href={u('gentos-lantern')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>ポータブル電源またはモバイルバッテリー<a class="az-pill" href={u('jackery-1500')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>乾電池（サイズ別）<a class="az-pill" href={u('eneloop')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li></ul></div>
+        <div class="cl-g"><h3>暮らし</h3><ul class="cl-list"><li>救急箱と常備薬・持病薬7日分<a class="az-pill" href={u('first-aid')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>寝袋・毛布・カイロ（冬）<a class="az-pill" href={u('sleeping-bag')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>扇風機・冷却グッズ（夏）<a class="az-pill" href={u('fan')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>ラジオ</li></ul></div>
+      </div>
+    </section>
+
+    <section class="cl-sec" id="mansion" role="tabpanel" aria-labelledby="tab-mansion" data-key="mansion" hidden>
+      <div class="cl-head">
+        <div><p class="kicker">チェックリスト 3／5</p><h2>マンション防災</h2><p class="cl-lead">エレベーター停止・上層階の断水・排水管の被害など、マンションならではのリスクに備えるリストです。</p></div>
+      </div>
+      <div class="cl-bar no-print"><span class="cl-prog">0項目中 0項目チェック済み</span><span class="meter"><i></i></span><b class="cl-pct">0%</b><button type="button" class="btn sm" data-a="print">このリストを印刷する</button><a class="btn sm dl" href="/pdf/mansion-bousai-jp.pdf" download>PDFをダウンロード</a><button type="button" class="btn sm light" data-a="reset">リセット</button></div>
+      <p class="print-only cl-pmeta">もしも備え｜moshimosonae.com/checklists/　点検日：　　年　　月　　日</p>
+      <div class="cl-groups">
+        <div class="cl-g"><h3>揺れに備える</h3><ul class="cl-list"><li>背の高い家具を突っ張り棒＋マットで固定<a class="az-pill" href={u('tsuppari')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>冷蔵庫・テレビを固定ベルトで固定</li><li>窓にガラス飛散防止フィルム<a class="az-pill" href={u('film')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>キャスター付き家具をロック</li></ul></div>
+        <div class="cl-g"><h3>ライフライン停止</h3><ul class="cl-list"><li>水・食料・簡易トイレを7日分</li><li>安全確認まではトイレを流さないと家族で共有</li><li>リュック型の給水袋<a class="az-pill" href={u('water-bag')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>階段での移動に備えた靴とヘッドライト</li></ul></div>
+        <div class="cl-g"><h3>避難経路</h3><ul class="cl-list"><li>ベランダの避難ハッチの上に物を置かない</li><li>隔て板の前に物を置かない</li><li>揺れがおさまったら玄関ドアを開ける</li><li>2方向の避難経路を確認</li></ul></div>
+        <div class="cl-g"><h3>管理組合・ご近所</h3><ul class="cl-list"><li>防災マニュアルと備蓄倉庫の場所を確認</li><li>エレベーター内の防災チェアの場所を知っている</li><li>安否確認の方法（マグネット・タオル）を確認</li><li>上下階・隣戸の方と顔見知りになる</li></ul></div>
+      </div>
+    </section>
+
+    <section class="cl-sec" id="pet" role="tabpanel" aria-labelledby="tab-pet" data-key="pet" hidden>
+      <div class="cl-head">
+        <div><p class="kicker">チェックリスト 4／5</p><h2>ペット防災</h2><p class="cl-lead">犬・猫と一緒に避難（同行避難）するための備えです。ペット用品は支援物資が届きにくいため、最低5日分、できれば7日分以上を。</p></div>
+      </div>
+      <div class="cl-bar no-print"><span class="cl-prog">0項目中 0項目チェック済み</span><span class="meter"><i></i></span><b class="cl-pct">0%</b><button type="button" class="btn sm" data-a="print">このリストを印刷する</button><a class="btn sm dl" href="/pdf/pet-bousai-jp.pdf" download>PDFをダウンロード</a><button type="button" class="btn sm light" data-a="reset">リセット</button></div>
+      <p class="print-only cl-pmeta">もしも備え｜moshimosonae.com/checklists/　点検日：　　年　　月　　日</p>
+      <div class="cl-groups">
+        <div class="cl-g"><h3>フード・水</h3><ul class="cl-list"><li>フード 7日分以上（食べ慣れたもの）</li><li>ペット用の飲料水</li><li>食器（折りたたみ式）</li><li>常用している薬・療法食</li></ul></div>
+        <div class="cl-g"><h3>トイレ・衛生</h3><ul class="cl-list"><li>ペットシーツ・猫砂</li><li>排泄物を入れるポリ袋</li><li>ウェットティッシュ・消臭スプレー</li><li>タオル・ブラシ</li></ul></div>
+        <div class="cl-g"><h3>避難の道具</h3><ul class="cl-list"><li>キャリーバッグまたはケージ（普段から慣らす）<a class="az-pill" href={u('pet-carrier')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>首輪・リード（予備も）</li><li>迷子札・鑑札・マイクロチップ登録</li><li>洗濯ネット（猫の保護用）</li></ul></div>
+        <div class="cl-g"><h3>記録・情報</h3><ul class="cl-list"><li>ワクチン接種記録のコピー</li><li>ペットの写真（スマホと紙）</li><li>かかりつけ動物病院の連絡先</li><li>同行避難できる避難所を確認</li></ul></div>
+      </div>
+    </section>
+
+    <section class="cl-sec" id="car" role="tabpanel" aria-labelledby="tab-car" data-key="car" hidden>
+      <div class="cl-head">
+        <div><p class="kicker">チェックリスト 5／5</p><h2>車載防災</h2><p class="cl-lead">渋滞・大雪での立ち往生や車中泊避難に備えて、車に積んでおくリストです。</p></div>
+      </div>
+      <div class="cl-bar no-print"><span class="cl-prog">0項目中 0項目チェック済み</span><span class="meter"><i></i></span><b class="cl-pct">0%</b><button type="button" class="btn sm" data-a="print">このリストを印刷する</button><button type="button" class="btn sm light" data-a="reset">リセット</button></div>
+      <p class="print-only cl-pmeta">もしも備え｜moshimosonae.com/checklists/　点検日：　　年　　月　　日</p>
+      <div class="cl-groups">
+        <div class="cl-g"><h3>常に積んでおく</h3><ul class="cl-list"><li>飲料水 2L×1本以上</li><li>非常食・お菓子</li><li>携帯トイレ<a class="az-pill" href={u('keitai-toilet')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>毛布・アルミブランケット<a class="az-pill" href={u('blanket')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li></ul></div>
+        <div class="cl-g"><h3>冬・雪に備える</h3><ul class="cl-list"><li>スコップ（マフラーまわりの除雪）</li><li>カイロ・手袋・防寒着</li><li>スノーブラシ・解氷スプレー</li><li>牽引ロープ</li></ul></div>
+        <div class="cl-g"><h3>安全・脱出</h3><ul class="cl-list"><li>脱出用ハンマー（シートベルトカッター付き）<a class="az-pill" href={u('car-hammer')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>三角表示板・発炎筒</li><li>懐中電灯・ヘッドライト</li><li>ブースターケーブル</li></ul></div>
+        <div class="cl-g"><h3>車中泊・電源</h3><ul class="cl-list"><li>シガーソケット用USB充電器</li><li>モバイルバッテリー<a class="az-pill" href={u('anker-zolo')} rel="sponsored noopener noreferrer" target="_blank">Amazonで見る</a></li><li>マットやクッション（座席の段差対策）</li><li>燃料は半分を切ったら給油</li></ul></div>
+      </div>
+    </section>
+    <div class="box tip no-print" style="margin-top:28px"><p><strong>量の目安を知りたいときは：</strong>水・簡易トイレ・食事・カセットボンベの必要数は<a href="/calculator/">在宅避難・備蓄シミュレーター</a>で、家族の連絡先は<a href="/guides/family-contact-plan/#card">家族の防災連絡カード</a>でまとめられます。</p></div>
+    <section class="prose faq no-print"><h2 id="faq">よくある質問</h2>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+    <section class="related no-print"><h2>チェックリストとあわせて読みたいガイド</h2><div class="cards gcards">{rel.map((g) => <GuideCard g={g} />)}</div></section>
+  </section>
+  <script is:inline src="/checklists.js" defer></script>
+</Base>

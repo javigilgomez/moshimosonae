@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCards from '../../components/ProductCards.astro';
+const LOADS = [
+  { id: 'fridge', n: '冷蔵庫', w: 40, h: 24, on: false, note: '平均の消費電力の目安。年間消費電力量（kWh）÷365×1000÷24 で自宅の平均Wがわかります。起動時は、より大きな電力が必要です。' },
+  { id: 'phone', n: 'スマホ充電', w: 20, h: 3, on: true, note: '2台分の目安（1台あたり約10W）。家族の台数に合わせてWを増やしてください。' },
+  { id: 'router', n: 'Wi-Fiルーター', w: 10, h: 12, on: true, note: '光回線の機器（ONU）とあわせた目安。夜は切ると節約できます。' },
+  { id: 'blanket', n: '電気毛布', w: 50, h: 8, on: false, note: '弱〜中で使った平均の目安。冬の停電では体を守る頼れる暖房です。' },
+  { id: 'fan', n: '扇風機', w: 25, h: 8, on: false, note: 'AC扇風機は約25〜40W、DCモーターなら約10〜20Wです。' },
+  { id: 'light', n: 'LEDランタン・照明', w: 10, h: 6, on: true, note: 'LED電球・充電式ランタンの目安。' },
+  { id: 'kettle', n: '電子レンジ・電気ケトル', w: 1000, h: 0.3, on: false, note: '1日約20分の目安。定格出力1000W以上の電源が必要です。電子レンジは「出力」より消費電力が大きく表示されます。' },
+  { id: 'cpap', n: 'CPAP・医療機器', w: 50, h: 8, on: false, note: '加湿器を使うと大きくなります。必ず機器メーカー・主治医に停電時の対応を確認してください。' },
+];
+const faq = [
+ { q: '必要容量は、どう計算していますか？', a: '使う家電ごとに「消費電力（W）×使用時間（h）」で1日の使用量（Wh）を出し、停電の日数をかけます。さらに、ポータブル電源の変換ロス（インバーターの効率）を約85%と見て、÷0.85で必要容量にしています。実際の値は、機器と使い方によって変わります。' },
+ { q: '冷蔵庫は、ポータブル電源で何日動かせますか？', a: '冷蔵庫の平均消費電力を約40W（1日約960Wh）とすると、1000Whクラスで約1日、1500Whクラスで約1.5日が目安です。機種や室温で大きく変わるため、年間消費電力量やワットチェッカーで、実際の消費電力を確認しましょう。' },
+ { q: 'なぜ、合計消費電力（W）も表示されるのですか？', a: '容量（Wh）とは別に、ポータブル電源には「定格出力（W）」の上限があります。選んだ家電を同時に使ったときの合計Wが、定格出力を超えると、停止してしまいます。電子レンジや電気ケトルは、単独で使うのが安全です。' },
+ { q: 'エアコンやIHは、計算に入れなくていいですか？', a: 'エアコン・IHクッキングヒーター・ドライヤーなどは、消費電力が大きく、一般的なポータブル電源では現実的ではありません。停電時の暖房・調理は、カセットガスストーブやカセットコンロなど、別の手段と組み合わせるのが基本です。' },
+ { q: 'CPAPや在宅医療機器は、このシミュレーターで足りますか？', a: '目安の計算はできますが、命に関わる医療機器は、必ず主治医・機器メーカー・販売店に停電時の対応（バッテリーや電源の可否）を確認してください。電力会社の事前登録などの制度も案内されています。' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebApplication', name: '停電時のポータブル電源・容量シミュレーター', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'ja', url: 'https://moshimosonae.com/power-simulator/', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ja', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title="停電時のポータブル電源・容量シミュレーター（冷蔵庫・スマホ・電気毛布で必要なWhを計算）" description="冷蔵庫・スマホ充電・Wi-Fiルーター・電気毛布・扇風機・LEDランタン・電子レンジ・CPAPなどの家電と停電日数（1〜3日）を選ぶだけで、合計消費電力（W）と必要容量（Wh）、300Wh級・700〜1000Wh級・1500Wh級以上のどれが合うかがわかる無料ツールです。" og="/og/power-simulator.png" crumbs={[{ name: '停電時の電源シミュレーター', href: '/power-simulator/' }]} schema={schema}>
+  <section class="wrap" style="padding:20px 20px 60px">
+    <p class="kicker">無料ツール</p>
+    <h1>停電時のポータブル電源・容量シミュレーター</h1>
+    <p class="lede">停電中に使いたい家電を選び、時間を調整すると、<strong>合計消費電力（W）</strong>と<strong>必要な容量（Wh）</strong>、合うポータブル電源の目安がわかります。入力内容は、この端末にだけ保存されます。</p>
+    <p class="pr-note">※このページはアフィリエイト広告（PR）を含みます。Amazon.co.jpへのリンクから購入されると、当サイトに紹介料が入る場合があります。詳しくは<a href="/disclosure/">広告・アフィリエイト表記</a>をご覧ください。</p>
+    <div class="calc ps-calc">
+      <form class="panel no-print" id="ps" onsubmit="return false">
+        <div class="field"><span class="lbl">停電の長さ</span><div class="seg" id="ps-days"><label><input type="radio" name="days" value="1" />1日</label><label><input type="radio" name="days" value="2" checked />2日</label><label><input type="radio" name="days" value="3" />3日</label></div></div>
+        <div class="ps-block"><span class="ps-lbl">使いたい家電（チェックして、W と 1日の使用時間を調整）</span>
+          <ul class="ps-loads">
+            {LOADS.map((l) => <li class={'ps-row' + (l.on ? ' on' : '')} data-id={l.id}>
+              <div class="ps-top"><label class="chk"><input type="checkbox" class="ps-on" checked={l.on} aria-label={l.n} /><b>{l.n}</b></label></div>
+              <div class="ps-in"><label>消費電力<input type="number" class="ps-w" min="0" max="3000" step="1" value={l.w} inputmode="numeric" /><span>W</span></label><label>使用時間<input type="number" class="ps-h" min="0" max="24" step="0.1" value={l.h} inputmode="decimal" /><span>時間/日</span></label></div>
+              <small class="ps-note">{l.note}</small>
+            </li>)}
+          </ul>
+        </div>
+        <button type="button" class="btn light sm" id="ps-reset">入力をリセット</button>
+      </form>
+      <div>
+        <div class="res" id="out" aria-live="polite"></div>
+        <div class="panel ps-tiermsg" id="tier-msg" aria-live="polite"></div>
+        <div class="panel ps-break" id="breakdown"><p class="ps-lbl">家電ごとの1日の使用量（Wh）</p><div id="bars"></div></div>
+        <div id="ps-warn" class="ps-warn" aria-live="polite"></div>
+        <div class="ps-tier" data-t="0" hidden><ProductCards id="pc-0" keys={['anker-c300','anker-zolo','lantern-usb','fan','headlight','solar-usb']} title="300Wh級に合うおすすめ（Amazon.co.jp）" lead="スマホ・照明・Wi-Fi中心の1〜2日に。軽くて、マンションにも置きやすいクラスです。" /></div>
+        <div class="ps-tier" data-t="1" hidden><ProductCards id="pc-1" keys={['power-mid','power-1000','solar-panel','lantern-usb','fan','power-meter']} title="700〜1000Wh級に合うおすすめ（Amazon.co.jp）" lead="電気毛布・扇風機・Wi-Fi・スマホを1〜3日使いたい家庭に。ソーラーパネルがあると回復できます。" /></div>
+        <div class="ps-tier" data-t="2" hidden><ProductCards id="pc-2" keys={['jackery-1500','power-1000','solar-200w','cooler-box','fridge-thermo','power-meter']} title="1500Wh級以上に合うおすすめ（Amazon.co.jp）" lead="冷蔵庫・電子レンジ・医療機器まで含めて長く使いたい家庭に。ソーラー併用と使い方の優先順位も大切です。" /></div>
+        <div class="btns no-print"><a class="btn" href="/gear/best-portable-power-stations/">ポータブル電源おすすめ比較を見る</a><a class="btn ghost" href="/calculator/">備蓄シミュレーターで水・トイレも計算</a></div>
+        <p class="note">計算の目安：必要容量（Wh）＝（家電のW × 使用時間 × 停電日数）÷ 0.85（インバーターの変換効率の目安）。合計消費電力は、選んだ家電をすべて同時に使った場合のWです。家電の実際の消費電力は、機種・設定・季節で変わります。ワットチェッカーで測ると、より正確になります。命に関わる医療機器は、必ず主治医・メーカーに確認してください。</p>
+      </div>
+    </div>
+    <div class="prose ps-faq">
+      <h2>よくある質問</h2>
+      {faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p>ポータブル電源の選び方の基本は<a href="/guides/portable-power/">ポータブル電源の選び方ガイド</a>、冷蔵庫の中身の守り方は<a href="/guides/fridge-food-safety-blackout/">停電時の冷蔵庫・冷凍庫は何時間持つ？</a>をご覧ください。停電が起きたときの行動は<a href="/playbooks/blackout-now/">こちら</a>です。</p>
+    </div>
+  </section>
+  <script is:inline src="/power-sim.js" defer></script>
+</Base>

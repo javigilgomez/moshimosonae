@@ -1,0 +1,14 @@
+---
+import { pick, productUrl } from '../data/products';
+interface Props { keys: string[]; title?: string; lead?: string; id?: string }
+const { keys, title = 'この記事で紹介した備え（Amazon.co.jp）', lead, id } = Astro.props;
+const items = pick(keys);
+---
+<section class="pcards no-print" aria-label={title} id={id}>
+  <p class="pcards-t">{title}<span class="pr-tag">PR</span></p>
+  {lead && <p class="pcards-l">{lead}</p>}
+  <ul>
+    {items.map((p) => <li data-k={p.key}>{productUrl(p) ? <a href={productUrl(p)} rel="sponsored noopener noreferrer" target="_blank"><span class="pc-n">{p.name}</span><span class="pc-d">{p.note}</span><span class="pc-q"></span><span class="pc-go">{p.asin ? 'Amazonで見る →' : 'Amazonで探す →'}</span></a> : <div class="pc-nolink"><span class="pc-n">{p.name}</span><span class="pc-d">{p.note}</span><span class="pc-go pc-local">ドラッグストア・スーパーで購入可</span></div>}</li>)}
+  </ul>
+  <p class="pcards-f">※Amazon.co.jpへのリンクです。価格・在庫はリンク先でご確認ください。当サイトはアフィリエイト広告（PR）を利用する場合があります。</p>
+</section>

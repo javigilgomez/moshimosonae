@@ -1,0 +1,43 @@
+---
+import Base from './Base.astro';
+import { SITE, GUIDES, pageDates, jpDate } from '../data/site';
+import { SRC, GUIDE_SOURCES } from '../data/sources';
+import Icon from '../components/Icon.astro';
+import GuideCard from '../components/GuideCard.astro';
+interface Props { title: string; h1: string; description: string; og: string; read: string; faq?: { q: string; a: string }[]; toc?: { id: string; t: string }[]; pr?: boolean; howto?: { name: string; description?: string; steps: { name: string; text: string; url?: string }[] } }
+const { title, h1, description, og, read, faq = [], toc = [], pr = false, howto } = Astro.props;
+const url = new URL(Astro.url.pathname, SITE.url).toString();
+const dt = pageDates(Astro.url.pathname);
+const slug = Astro.url.pathname.split('/').filter(Boolean).pop() ?? '';
+const sources = (GUIDE_SOURCES[slug] ?? []).map((k) => SRC[k]);
+const schema: Record<string, unknown>[] = [{ '@context': 'https://schema.org', '@type': 'Article', headline: h1, description, inLanguage: 'ja', image: new URL(GUIDES.find((g) => g.href === Astro.url.pathname)?.img ?? og, SITE.url).toString(), datePublished: dt.pub, dateModified: dt.mod, ...(sources.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.t, url: s.u })) } : {}), mainEntityOfPage: url, author: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' }, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png' } } }];
+if (howto) schema.push({ '@context': 'https://schema.org', '@type': 'HowTo', inLanguage: 'ja', name: howto.name, ...(howto.description ? { description: howto.description } : {}), step: howto.steps.map((st, n) => ({ '@type': 'HowToStep', position: n + 1, name: st.name, text: st.text, ...(st.url ? { url: url + st.url } : {}) })) });
+if (faq.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ja', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+const me = GUIDES.find((g) => g.href === Astro.url.pathname);
+const mine = me?.fcats ?? [];
+const others = GUIDES.filter((g) => g.href !== Astro.url.pathname).map((g) => ({ g, s: (g.fcats ?? []).filter((c: string) => mine.includes(c)).length })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.g);
+---
+<Base title={title} description={description} og={og} type="article" schema={schema} crumbs={[{ name: '防災ガイド', href: '/guides/' }, { name: me ? me.short : h1, href: Astro.url.pathname }]}>
+  <article class="wrap article guide-page">
+    <header class="art-head">
+      <p class="kicker">{me ? me.cat : '防災ガイド'} ・ 読了目安 {read} ・ <time datetime={dt.mod}>最終更新：{jpDate(dt.mod)}</time></p>
+      <h1>{h1}</h1>
+      <p class="lede">{description}</p>
+      {pr && <p class="pr-note">※本記事にはアフィリエイト広告（PR）を含みます。Amazonのリンクから購入されると、当サイトに紹介料が入る場合があります。詳しくは<a href="/disclosure/">広告・アフィリエイト表記</a>をご覧ください。</p>}
+    </header>
+    {me && <figure class="guide-hero"><img src={me.img} alt={me.alt} width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" /><figcaption>{me.caption}</figcaption></figure>}
+    {me && <div class="takeaway"><p class="takeaway-t"><Icon name="check" size={20} />この記事でわかること<span class="takeaway-s">30秒で読めるまとめ</span></p><ul>{me.points.map((p) => <li>{p}</li>)}</ul></div>}
+    <div class="guide-grid">
+    <div class="guide-main">
+    <div class="prose"><slot /></div>
+    {sources.length > 0 && <section class="prose sources"><h2 id="sources">参考にした公的情報</h2><p>この記事の数値や推奨行動は、次の公的機関の資料をもとにまとめています。最新の情報は各リンク先と、お住まいの自治体の発表でご確認ください。編集方針は<a href="/about/#method">運営について（情報の確認方法）</a>をご覧ください。</p><ul>{sources.map((s) => <li><a href={s.u} target="_blank" rel="noopener">{s.t}</a></li>)}</ul></section>}
+    {faq.length > 0 && <section class="prose faq"><h2 id="faq">よくある質問</h2>{faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>}
+    </div>
+    {toc.length > 0 && <nav class="toc toc-side" aria-label="目次"><b>目次</b><ol>{toc.map((t) => <li><a href={'#' + t.id}>{t.t}</a></li>)}{faq.length > 0 && <li><a href="#faq">よくある質問</a></li>}</ol></nav>}
+    </div>
+    <aside class="cta"><div><p class="kicker">無料ツール</p><p class="cta-t">わが家に必要な水・簡易トイレ・食事の量は？</p><p>家族構成と住まいを選ぶだけで、7日分の備蓄量と電源の目安がわかります。</p></div><a class="btn" href="/calculator/">シミュレーターを使う</a></aside>
+    <section class="related"><h2>次に読むおすすめガイド</h2><div class="cards gcards">{others.map((g) => <GuideCard g={g} />)}</div></section>
+  </article>
+  <script is:inline src="/checklist.js" defer></script>
+  <script is:inline src="/guide-ui.js" defer></script>
+</Base>

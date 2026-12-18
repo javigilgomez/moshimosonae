@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { pageDates, jpDate } from '../../data/site';
+const dt = pageDates('/about/');
+---
+<Base title="運営について：編集方針と情報の確認方法" description="もしも備えの運営方針と編集方針。首相官邸・防災庁・気象庁・消防庁・農林水産省・東京都などの公的資料をどう使っているか、備蓄シミュレーターと電源容量シミュレーターの計算方法を公開しています。" og="/og/about.png" crumbs={[{ name: 'もしも備えについて', href: '/about/' }]} schema={[{ '@context': 'https://schema.org', '@type': 'AboutPage', name: '運営について：編集方針と情報の確認方法', inLanguage: 'ja', url: 'https://moshimosonae.com/about/', dateModified: dt.mod, publisher: { '@type': 'Organization', name: 'もしも備え', url: 'https://moshimosonae.com/' } }]}>
+  <article class="wrap article prose" style="padding-bottom:60px">
+    <p class="kicker" style="margin-top:20px">ABOUT ・ <time datetime={dt.mod}>最終更新：{jpDate(dt.mod)}</time></p>
+    <h1>もしも備えについて</h1>
+    <p class="lede">「もしも」の日に、いつもの暮らしを守る。もしも備えは、そのための備えを、落ち着いて、具体的な数字でお伝えする防災情報サイトです。</p>
+    <nav class="toc" aria-label="目次"><b>目次</b><ol><li><a href="#why">なぜ「在宅避難」なのか</a></li><li><a href="#policy">運営方針</a></li><li><a href="#method">情報の確認方法（編集方針）</a></li><li><a href="#sources">参照している主な公的資料</a></li><li><a href="#calc">シミュレーターの計算方法</a></li><li><a href="#contact">ご注意・広告・お問い合わせ</a></li></ol></nav>
+    <h2 id="why">なぜ「在宅避難」なのか</h2>
+    <p>日本は地震・台風・豪雨が多い国です。大きな災害のあと、自宅が無事であれば、多くの家庭にとって最も安心して過ごせる場所は自宅です。一方で、電気・水・ガス・トイレが止まった家で数日を過ごすには、事前の備えが欠かせません。</p>
+    <p>もしも備えは、マンション・戸建てといった日本の住まいの事情に合わせて、「家で困ること」から逆算した備えを紹介しています。不安をあおるのではなく、今日からできることを、無理のない順番でお伝えすることを大切にしています。</p>
+    <h2 id="policy">運営方針</h2>
+    <ul>
+      <li><strong>公的な情報を土台に：</strong>首相官邸、防災庁（2026年11月に内閣府 防災担当から移行）、気象庁、総務省消防庁、農林水産省、国土交通省、環境省、東京都など、国や自治体が公表している情報をもとに、家庭で実践しやすい形にまとめています。</li>
+      <li><strong>数字で具体的に：</strong>「多めに」ではなく、「1人1日3L」「1人1日5回」のように、行動しやすい目安を示します。</li>
+      <li><strong>商品より、考え方を先に：</strong>特定の商品を買わなくても実践できる内容を優先し、商品を紹介する場合は選び方の基準とあわせてお伝えします。</li>
+      <li><strong>定期的な見直し：</strong>制度や情報の名称（警戒レベル、南海トラフ地震臨時情報、防災庁の発足など）は変わることがあるため、定期的に内容を確認・更新しています。</li>
+    </ul>
+    <h2 id="method">情報の確認方法（編集方針）</h2>
+    <ol>
+      <li><strong>公的資料で裏づける：</strong>水の量、備蓄日数、警戒レベルと避難のタイミング、トイレの備えなど、命や健康に関わる記述は、下記の公的資料と照らし合わせてから掲載します。主要な記事の末尾には「参考にした公的情報」として、確認した資料へのリンクを載せています。</li>
+      <li><strong>公的な目安がないものは、そう書く：</strong>ポータブル電源の容量やモバイルバッテリーの目安など、国の基準がない数値は「一般的な目安」であることを明記し、計算の前提をこのページで公開しています。</li>
+      <li><strong>日本の住まいに合わせる：</strong>マンションの排水管・エレベーター・給水ポンプ、戸建ての感震ブレーカーなど、日本の住宅事情に特有の注意点を必ず確認します。</li>
+      <li><strong>商品情報は販売ページで確認：</strong>紹介する商品は、Amazon.co.jp の商品ページで実在と仕様を確認したものに限ります。価格は変動するため掲載しません。商品画像の転載は行わず、イラストは商品の種類と一致するものだけを使います。</li>
+      <li><strong>日付は正直に：</strong>各ページの「最終更新」は、そのページの内容を実際に変更した日です。見た目だけ新しく見せるための日付の書き換えはしません。</li>
+      <li><strong>誤りは直す：</strong>制度の変更や誤りに気づいた場合は、確認のうえ速やかに修正します。</li>
+    </ol>
+    <h2 id="sources">参照している主な公的資料</h2>
+    <ul>
+      <li><a href="https://www.kantei.go.jp/jp/headline/bousai/sonae.html" target="_blank" rel="noopener">首相官邸「災害への備え 事前にできること」（防災の手引き）</a>：最低3日分〜1週間分の水・食料の備蓄、1人1日3リットルの飲料水の目安など</li>
+      <li><a href="https://www.kantei.go.jp/jp/headline/bousai/jishin.html" target="_blank" rel="noopener">首相官邸「地震への備えと身の守り方」（防災の手引き）</a>：揺れたときの身の守り方、家具の固定</li>
+      <li><a href="https://www.bousai.go.jp/" target="_blank" rel="noopener">防災庁 防災情報のページ</a>／<a href="https://www.bousai.go.jp/oukyu/hinanjouhou/r3_hinanjouhou_guideline/" target="_blank" rel="noopener">防災庁「避難情報に関するガイドライン」（警戒レベルと避難行動）</a>：警戒レベルと避難行動</li>
+      <li><a href="https://www.bousai.go.jp/taisaku/hinanjo/pdf/2412hinanjo_toilet_guideline.pdf" target="_blank" rel="noopener">防災庁「避難所におけるトイレの確保・管理ガイドライン」（令和6年12月改定・PDF）</a>：災害時のトイレの確保</li>
+      <li><a href="https://www.maff.go.jp/j/zyukyu/foodstock/guidebook.html" target="_blank" rel="noopener">農林水産省「災害時に備えた食品ストックガイド」</a>：家庭備蓄・ローリングストック、カセットボンベの目安</li>
+      <li><a href="https://www.jma.go.jp/bosai/risk/" target="_blank" rel="noopener">気象庁「キキクル（危険度分布）」</a>・<a href="https://www.jma.go.jp/jma/kishou/know/bosai/alertlevel.html" target="_blank" rel="noopener">気象庁「防災気象情報と警戒レベルとの対応について」</a>・<a href="https://www.jma.go.jp/jma/kishou/know/jishin/nteq/info_criterion.html" target="_blank" rel="noopener">気象庁「南海トラフ地震に関連する情報」について</a>：大雨・台風・南海トラフ地震の情報</li>
+      <li><a href="https://www.fdma.go.jp/relocation/bousai_manual/" target="_blank" rel="noopener">総務省消防庁「地震防災マニュアル」</a>：地震への備えと行動</li>
+      <li><a href="https://www.bousai.metro.tokyo.lg.jp/1028036/index.html" target="_blank" rel="noopener">東京都防災ホームページ「防災ブック『東京くらし防災』『東京防災』」</a>：在宅避難と日常備蓄の考え方</li>
+      <li><a href="https://disaportal.gsi.go.jp/" target="_blank" rel="noopener">国土交通省「ハザードマップポータルサイト」</a>：自宅の洪水・土砂災害・津波リスクの確認</li>
+      <li><a href="https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/h3002.html" target="_blank" rel="noopener">環境省「人とペットの災害対策ガイドライン」</a>：ペットの同行避難</li>
+    </ul>
+    <h2 id="calc">シミュレーターの計算方法</h2>
+    <h3>在宅避難・備蓄シミュレーター</h3>
+    <p><a href="/calculator/">備蓄シミュレーター</a>は、入力された人数（大人・子ども・高齢者の合計）と日数（3日または7日）から、次の式で目安を計算しています。計算はすべてお使いのブラウザの中で行い、入力内容は送信しません。</p>
+    <div class="tbl"><table>
+      <tr><th>項目</th><th>計算式</th><th>根拠</th></tr>
+      <tr><td>水</td><td>人数 × 3L × 日数（ペットは1匹1日0.5Lを加算）。2Lペットボトルの本数と6本入りケース数に切り上げ</td><td>首相官邸「1人1日3リットルが目安」</td></tr>
+      <tr><td>簡易トイレ</td><td>人数 × 5回 × 日数</td><td>1人1日あたりの排泄回数の一般的な目安（約5回）</td></tr>
+      <tr><td>非常食</td><td>人数 × 3食 × 日数</td><td>1日3食</td></tr>
+      <tr><td>カセットボンベ</td><td>人数 × 日数 × 6 ÷ 7（切り上げ）</td><td>農林水産省の目安「1人1週間あたり約6本」</td></tr>
+      <tr><td>停電時の電源</td><td>1日の使用量＝スマホ充電15Wh×人数＋照明30Wh（＋扇風機240Wh、＋医療機器400Wh：選んだ場合）。これに1.25を掛け、300・500・700・1,000・1,500・2,000・3,000Whのうち、それ以上で最小の容量を表示</td><td>一般的な消費電力からの目安（国の基準はありません）。1.25は変換ロスと余裕分</td></tr>
+      <tr><td>モバイルバッテリー</td><td>3日分なら1人10,000mAh、7日分なら1人20,000mAh</td><td>一般的な目安</td></tr>
+    </table></div>
+    <h3>停電時の電源容量シミュレーター</h3>
+    <p><a href="/power-simulator/">電源容量シミュレーター</a>では、選んだ機器ごとに「消費電力（W）× 1日の使用時間（h）」を合計して1日の使用量（Wh）を出し、日数を掛けた値を変換効率85%で割って（÷0.85）、10Wh単位で切り上げた値を必要容量として表示します。同時に使う機器の消費電力の合計が、その容量クラスの標準的な定格出力を超える場合は注意を表示します。機器の消費電力は一般的な家電の目安で、実際の値は製品ごとに異なります。</p>
+    <h2 id="contact">ご注意</h2>
+    <p>当サイトの情報は一般的な防災情報であり、医療・法律などの専門的な助言に代わるものではありません。実際の災害時は、必ずお住まいの自治体・気象庁・消防などの公式情報と指示に従ってください。</p>
+    <h2>広告について</h2>
+    <p>当サイトは、運営費をまかなうためにアフィリエイト広告を利用する場合があります。詳しくは<a href="/disclosure/">広告・アフィリエイト表記</a>をご覧ください。</p>
+    <h2>お問い合わせ</h2>
+    <p>内容の誤りやご意見がありましたら、お問い合わせ窓口（準備中）までお知らせください。いただいたご指摘は確認のうえ、内容の改善に役立てます。</p>
+  </article>
+</Base>

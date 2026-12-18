@@ -1,0 +1,15 @@
+---
+import { KIT_PHOTOS, type KitPhoto } from '../data/kit-photos';
+interface Props { photos?: KitPhoto[]; title?: string }
+const { photos = KIT_PHOTOS, title = '編集部の実物チェック：基本の防災キット' } = Astro.props;
+const list = photos.slice(0, 5);
+---
+{list.length > 0 && (
+  <section class="kit-photos prose" aria-labelledby="kit-photos">
+    <h2 id="kit-photos">{title}</h2>
+    <p>水・救急セット・ライト・ラジオなど、家庭の基本の備えを実際に手元で確認した写真です。</p>
+    <div class="kit-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+      {list.map((p) => <figure style="margin:0"><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px" />{p.caption && <figcaption>{p.caption}</figcaption>}</figure>)}
+    </div>
+  </section>
+)}

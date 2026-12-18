@@ -1,0 +1,8 @@
+---
+interface Props { g: any; eager?: boolean }
+const { g, eager = false } = Astro.props;
+---
+<a class="card gcard" href={g.href} data-fcat={(g.fcats || []).join('|')}>
+  <span class="gcard-img"><img src={g.img} alt={g.alt} width="1200" height="675" loading={eager ? 'eager' : 'lazy'} decoding="async" /><span class="pill">{g.cat}</span></span>
+  <span class="gcard-body"><span class="card-t">{g.title}</span><span class="gcard-b">{g.blurb}</span><span class="gcard-foot"><span>読了 {g.read}</span><span class="go">読む →</span></span></span>
+</a>

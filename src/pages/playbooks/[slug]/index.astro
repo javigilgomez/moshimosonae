@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCards from '../../../components/ProductCards.astro';
+import GuideCard from '../../../components/GuideCard.astro';
+import { SITE, GUIDES, pageDates, jpDate } from '../../../data/site';
+import { PLAYBOOKS, type Playbook } from '../../../data/playbooks';
+export function getStaticPaths() { return PLAYBOOKS.map((p) => ({ params: { slug: p.slug }, props: { pb: p } })); }
+const { pb } = Astro.props as { pb: Playbook };
+const url = SITE.url + '/playbooks/' + pb.slug + '/';
+const dt = pageDates('/playbooks/' + pb.slug + '/');
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: pb.h1, description: pb.description, inLanguage: 'ja', step: pb.phases.flatMap((ph) => ph.steps.map(([b, s]) => ({ '@type': 'HowToStep', name: ph.t + '：' + b, text: s }))) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'ja', mainEntity: pb.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const guides = pb.guides.map((h) => GUIDES.find((g) => g.href === h)).filter(Boolean);
+const others = PLAYBOOKS.filter((p) => p.slug !== pb.slug);
+const cls = ['p1', 'p2', 'p3'];
+---
+<Base title={pb.title} description={pb.description} og={pb.og} type="article" schema={schema} crumbs={[{ name: '今起きているときの行動ガイド', href: '/playbooks/' }, { name: pb.short, href: '/playbooks/' + pb.slug + '/' }]}>
+  <article class="wrap article pb-page" style="padding-bottom:48px">
+    <header class="art-head">
+      <p class="kicker">今起きているときの行動ガイド ・ <time datetime={dt.mod}>最終更新：{jpDate(dt.mod)}</time></p>
+      <h1>{pb.h1}</h1>
+      <p class="lede">{pb.lead}</p>
+    </header>
+    <div class="sos" role="note"><span><b>命に関わるとき：</b>救急・火事は <a class="num" href="tel:119">119</a>　事件・事故は <a class="num" href="tel:110">110</a>　安否確認は災害用伝言ダイヤル <b>171</b></span></div>
+    <div class="box warn"><p><strong>{pb.alert}</strong></p></div>
+    <div class="pb-bar no-print" data-pb-bar><span class="prog">チェックはこの端末に保存されます</span><span class="meter"><i></i></span><button type="button" class="btn sm light" data-a="reset">リセット</button></div>
+    <div class="pb-wrap" data-pb={pb.slug}>
+      {pb.phases.map((ph, i) => <section class={'pb-phase ' + cls[i]}><h2 id={'phase' + (i + 1)}>{ph.t}</h2><ol class="pb-steps">{ph.steps.map(([b, s]) => <li role="checkbox" aria-checked="false" tabindex="0"><b>{b}</b><small>{s}</small></li>)}</ol></section>)}
+    </div>
+    <div class="dodont">
+      <div class="do"><p class="h">○ やること</p><ul>{pb.dos.map((d) => <li>{d}</li>)}</ul></div>
+      <div class="dont"><p class="h">× やってはいけないこと</p><ul>{pb.donts.map((d) => <li>{d}</li>)}</ul></div>
+    </div>
+    <div class="prose">
+      <p>情報は必ず、気象庁・消防庁・お住まいの自治体の発表で確認してください。落ち着いたら、次の災害に備えて<a href="/calculator/">備蓄シミュレーター</a>で家族に必要な量を確認しておきましょう。</p>
+    </div>
+    <ProductCards keys={pb.products} title="落ち着いたら見直したい備え（Amazon.co.jp）" lead="今すぐ必要なものではありません。次に備えて、足りないものを確認しておきましょう。" />
+    <section class="prose faq"><h2 id="faq">よくある質問</h2>{pb.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
+    <section class="related"><h2>関連する防災ガイド</h2><div class="cards gcards">{guides.slice(0, 3).map((g) => <GuideCard g={g} />)}</div></section>
+    <nav class="pb-chips" aria-label="ほかの行動ガイド"><span class="lbl">ほかの状況：</span>{others.map((o) => <a href={'/playbooks/' + o.slug + '/'}>{o.icon} {o.short}</a>)}<a href="/playbooks/">一覧へ</a></nav>
+  </article>
+  <script is:inline src="/playbook.js" defer></script>
+</Base>

@@ -1,0 +1,89 @@
+---
+import Guide from '../../../layouts/Guide.astro';
+import ProductCards from '../../../components/ProductCards.astro';
+const faq = [
+  { q: 'ポリ袋調理にはどんな袋を使えばいいですか？', a: '「高密度ポリエチレン」製で、耐熱温度が100℃以上（110〜130℃程度）と表示された、湯せん調理に使える袋を選びます。一般的な薄いレジ袋や、低密度ポリエチレン製の袋は熱で溶けたり破れたりするおそれがあるので使わないでください。' },
+  { q: 'カセットボンベはどのくらい保存できますか？', a: 'カセットボンベの使用期限は、一般に製造から約7年が目安とされています。缶の底などに製造年月の表示があるので確認しましょう。高温になる場所や直射日光の当たる場所は避け、普段の鍋料理などで使いながら入れ替えるのがおすすめです。' },
+  { q: '室内でカセットコンロを使っても大丈夫ですか？', a: 'カセットコンロは室内での使用を前提とした器具ですが、燃焼には酸素が必要です。換気扇が止まる停電時は、窓を少し開けるなどして必ず換気してください。一方、発電機や炭火、屋外用のバーナーは、一酸化炭素中毒の危険があるため絶対に室内で使わないでください。' },
+  { q: 'ポリ袋調理で作ったご飯は、どのくらい日持ちしますか？', a: '保存料を使わない手作りの料理なので、作ったらその食事で食べきるのが基本です。特に夏場は傷みやすいため、作り置きは避けましょう。' },
+];
+const toc = [{ id: 'gas', t: 'カセットボンベの必要本数' }, { id: 'safety', t: 'カセットコンロの安全な使い方' }, { id: 'pack', t: 'ポリ袋調理（パッククッキング）の手順' }, { id: 'menu', t: 'ポリ袋で作れるメニュー' }, { id: 'water', t: 'ラップ活用の節水術' }, { id: 'checklist', t: '停電クッキング・チェックリスト' }];
+---
+<Guide title="停電・ガス停止時のカセットコンロとポリ袋調理｜ボンベの必要本数と節水術" h1="停電・ガス停止時のカセットコンロとポリ袋調理：ボンベの必要本数・パッククッキング・節水術" description="電気もガスも止まった日でも、温かいご飯は食べられます。農林水産省の目安をもとにしたカセットボンベの必要本数の計算、ポリ袋調理（パッククッキング）の手順、ラップを使った節水術、一酸化炭素中毒とボンベの過熱の注意点をまとめました。" og="/og/guides-off-grid-cooking-cassette-stove.png" read="10分" faq={faq} toc={toc} pr>
+  <p>災害で電気やガスが止まると、まず困るのが「食事」です。冷たい非常食が続くと、体も心も疲れてしまいます。<strong>カセットコンロとボンベ、そして耐熱のポリ袋があれば、停電中でも温かいご飯とおかずを、少ない水で作れます</strong>。</p>
+
+  <h2 id="gas">カセットボンベの必要本数</h2>
+  <p>農林水産省の「災害時に備えた食品ストックガイド」では、カセットボンベは<strong>1人あたり1週間で約6本</strong>が目安とされています。カセットボンベ1本で、強火でおよそ60分使えるのが一般的です。</p>
+  <div class="tbl"><table>
+    <tr><th>家族の人数</th><th>3日分</th><th>7日分</th></tr>
+    <tr><td>1人</td><td>3本</td><td>6本</td></tr>
+    <tr><td>2人</td><td>6本</td><td>12本【必須】</td></tr>
+    <tr><td>3人</td><td>8本</td><td>18本</td></tr>
+    <tr><td>4人</td><td>11本</td><td>24本（3本パック×8）</td></tr>
+  </table></div>
+  <div class="panel no-print" id="gascalc" style="margin:1em 0">
+    <p style="margin:0 0 8px;font-weight:700;color:var(--teal-d)">わが家のボンベ本数をかんたん計算</p>
+    <div class="chips" role="group" aria-label="人数"><button type="button" data-gp="1" aria-pressed="false">1人</button><button type="button" data-gp="2" aria-pressed="false">2人</button><button type="button" data-gp="3" aria-pressed="false">3人</button><button type="button" data-gp="4" aria-pressed="true">4人</button><button type="button" data-gp="5" aria-pressed="false">5人</button><button type="button" data-gp="6" aria-pressed="false">6人</button></div>
+    <div class="chips" role="group" aria-label="日数" style="margin-top:8px"><button type="button" data-gd="3" aria-pressed="false">3日分</button><button type="button" data-gd="7" aria-pressed="true">7日分</button><button type="button" data-gd="14" aria-pressed="false">14日分</button></div>
+    <p id="gasout" aria-live="polite" style="margin:10px 0 0;font-size:1.05rem"></p>
+  </div>
+  <script is:inline>(function(){var p=4,d=7,o=document.getElementById('gasout');function u(){var n=Math.ceil(p*d*6/7);o.innerHTML='目安：<b style="color:var(--verm);font-size:1.3em">'+n+'本</b>（3本パック約'+Math.ceil(n/3)+'個）';document.querySelectorAll('[data-gp]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.gp===p)});document.querySelectorAll('[data-gd]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.gd===d)})}document.getElementById('gascalc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.gp)p=+b.dataset.gp;if(b.dataset.gd)d=+b.dataset.gd;u()});u()})();</script>
+  <p class="note">※冬場や、お湯を多く沸かす家庭は多めに。寒い場所ではガスが気化しにくく、火力が落ちることがあります。水・トイレ・食事の量もまとめて知りたい方は<a href="/calculator/">備蓄シミュレーター</a>へ。</p>
+
+  <h2 id="safety">カセットコンロの安全な使い方</h2>
+  <div class="box warn"><p><strong>ボンベの過熱による破裂事故に注意してください。</strong>コンロを2台並べて大きな鉄板や鍋を渡す、ボンベを覆うほど大きな鍋を使う、コンロの周りを囲う、といった使い方は、ボンベが熱くなって破裂する原因になります。</p></div>
+  <ul>
+    <li><strong>換気をする：</strong>停電で換気扇が止まっているときは、窓を少し開けて新鮮な空気を入れます。</li>
+    <li><strong>一酸化炭素中毒に注意：</strong>発電機、炭火、七輪、屋外用のバーナーは<strong>絶対に室内で使わない</strong>。頭痛や吐き気、めまいを感じたらすぐに屋外へ。</li>
+    <li><strong>ボンベの装着を確認：</strong>切り欠きを合わせて、正しくセットされているか確かめてから点火します。</li>
+    <li><strong>使い終わったら外す：</strong>使用後はボンベをコンロから外し、キャップをして保管します。</li>
+    <li><strong>コンロの点検：</strong>製造から10年が使用期限の目安です。ゴムパッキンの劣化にも注意します。</li>
+  </ul>
+
+  <h2 id="pack">ポリ袋調理（パッククッキング）の手順</h2>
+  <p>ポリ袋調理は、耐熱性のポリ袋に食材を入れて湯せんする調理法です。<strong>鍋のお湯は汚れないので繰り返し使え、洗い物もほとんど出ません</strong>。複数の料理を同時に作れるので、ボンベの節約にもなります。</p>
+  <ol>
+    <li><strong>袋を用意する：</strong>高密度ポリエチレン製、耐熱100℃以上の湯せん対応の袋を使います。</li>
+    <li><strong>食材を入れる：</strong>ご飯なら、無洗米1/2合（約75g）と水約100mLを入れ、30分ほど浸します。</li>
+    <li><strong>空気を抜いて縛る：</strong>袋を水に沈めるようにして空気を抜き、袋の口の上の方をねじって結びます。</li>
+    <li><strong>鍋の底に皿を敷く：</strong>袋が鍋肌に直接触れて溶けないよう、耐熱の小皿を沈めます。</li>
+    <li><strong>沸騰したお湯で加熱：</strong>ふたをして、ご飯は中火で約20〜30分。火を止めて10分ほど蒸らします。</li>
+    <li><strong>取り出す：</strong>熱いので、トングや菜箸で取り出し、お皿に袋ごとのせて食べます。</li>
+  </ol>
+  <div class="box tip"><p><strong>お湯は「水を沸かして使い回す」：</strong>湯せんに使うお湯は、飲み水でなくても構いません。浴槽にためた水や、ペットボトルの生活用水を使えば、貴重な飲料水を節約できます。</p></div>
+
+  <h2 id="menu">ポリ袋で作れるメニュー</h2>
+  <div class="tbl"><table>
+    <tr><th>メニュー</th><th>材料の例</th><th>加熱時間の目安</th></tr>
+    <tr><td>白いご飯</td><td>無洗米1/2合＋水100mL</td><td>20〜30分＋蒸らし10分【おすすめ】</td></tr>
+    <tr><td>おかゆ</td><td>無洗米大さじ2＋水200mL</td><td>約30分。体調が悪いときや離乳食にも</td></tr>
+    <tr><td>蒸し野菜</td><td>じゃがいも・にんじんを薄切り</td><td>約15〜20分</td></tr>
+    <tr><td>サバ缶の煮込み</td><td>サバ缶＋カット野菜＋めんつゆ</td><td>約15分【長期保存】</td></tr>
+    <tr><td>卵料理</td><td>卵＋ツナ缶＋少量の水</td><td>約10〜15分。蒸し卵・オムレツ風に</td></tr>
+  </table></div>
+  <p>缶詰、レトルト食品、乾麺、切り干し大根などの乾物は、<a href="/guides/rolling-stock/">ローリングストック</a>で普段から多めに持っておくと、停電中の献立が豊かになります。</p>
+
+  <h2 id="water">ラップ活用の節水術</h2>
+  <p>断水中は、食器を洗う水がもっとも惜しくなります。<strong>ラップやポリ袋をお皿にかぶせて使えば、洗い物はほぼゼロ</strong>です。</p>
+  <ul>
+    <li>お皿・お椀にラップを敷いてから盛り付け、食べ終わったらラップだけ捨てる。</li>
+    <li>紙皿・紙コップ・割り箸も、少し多めに備蓄しておく。</li>
+    <li>ラップは、傷口の保護、防寒（体に巻く）、ひも代わりなど、調理以外にも役立ちます。</li>
+    <li>使用済みのラップやポリ袋は、においが出ないよう袋をしばって保管します。</li>
+  </ul>
+
+  <h2 id="checklist">停電クッキング・チェックリスト</h2>
+  <ul class="check">
+    <li>カセットコンロがある（製造から10年以内）</li>
+    <li>カセットボンベを人数×1週間6本を目安に備えた</li>
+    <li>ボンベの製造年月を確認し、古い物から使っている</li>
+    <li>湯せん対応の高密度ポリエチレン袋を用意した</li>
+    <li>ふた付きの鍋と、鍋底に敷く耐熱の小皿がある</li>
+    <li>無洗米・パックご飯・缶詰・乾物を備えた</li>
+    <li>ラップ・紙皿・紙コップ・割り箸を多めに備えた</li>
+    <li>停電時の換気方法を家族で確認した</li>
+    <li>発電機や炭火を室内で使わないことを家族で共有した</li>
+    <li>一度、実際にポリ袋でご飯を炊いてみた</li>
+  </ul>
+  <ProductCards keys={["iwatani-stove", "iwatani-gas", "iwatani-gas9", "polybag", "onishi-hakumai"]} />
+</Guide>

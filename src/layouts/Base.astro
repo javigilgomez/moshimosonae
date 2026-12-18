@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import { SITE, GUIDES, MOD } from '../data/site';
+import { PLAYBOOKS } from '../data/playbooks';
+import { COMPARISONS } from '../data/gear';
+export interface Crumb { name: string; href: string }
+interface Props { title: string; description?: string; og?: string; type?: 'website' | 'article'; schema?: Record<string, unknown>[]; crumbs?: Crumb[]; noindex?: boolean; }
+const { title, description = SITE.description, og = '/og/home.png', type = 'website', schema = [], crumbs, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const fullTitle = Astro.url.pathname === '/' ? title : title + '｜' + SITE.name;
+const ogImage = new URL(og, SITE.url).toString();
+const ld: Record<string, unknown>[] = [...schema];
+if (Astro.url.pathname === '/') ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: 'Moshimo Sonae', url: SITE.url + '/', inLanguage: 'ja', description: SITE.description, publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/', logo: { '@type': 'ImageObject', url: SITE.url + '/icon-512.png' } } });
+if (crumbs?.length) ld.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'ホーム', href: '/' }, ...crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, SITE.url).toString() })) });
+const path = Astro.url.pathname;
+const dt = MOD[path];
+---
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <script is:inline src="/ga.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+  <meta name="theme-color" content="#1D5B52" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:locale" content={SITE.locale} />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  {type === 'article' && dt && <meta property="article:published_time" content={dt.pub + 'T09:00:00+09:00'} />}
+  {type === 'article' && dt && <meta property="article:modified_time" content={dt.mod + 'T09:00:00+09:00'} />}
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content={title} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {ld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <header class="site-head">
+    <div class="wrap head-in">
+      <a class="logo" href="/" aria-label="もしも備え ホーム"><img src="/favicon.svg" alt="" width="32" height="32" /><span>もしも備え <small>MOSHIMO SONAE</small></span></a>{' '}
+      <nav id="mainnav" aria-label="メインメニュー">
+        <a href="/guides/" class={path.startsWith('/guides/') ? 'on' : ''}>防災ガイド</a>{' '}
+        <a href="/calculator/" class={path.startsWith('/calculator/') ? 'on' : ''}>備蓄シミュレーター</a>{' '}
+        <a href="/checklists/" class={path.startsWith('/checklists/') ? 'on' : ''}>チェックリスト</a>{' '}
+        <a href="/playbooks/" class={path.startsWith('/playbooks/') ? 'on' : ''}>もしもの時の行動</a>{' '}
+        <a href="/gear/" class={path.startsWith('/gear/') ? 'on' : ''}>防災グッズ</a>{' '}
+        <a href="/about/" class={path.startsWith('/about/') ? 'on' : ''}>運営について</a>{' '}
+      </nav>
+      <div class="head-r">
+        <a class="pill-cta" href="/calculator/">備蓄計算</a>{' '}
+        <button type="button" class="menu-btn" id="menubtn" aria-expanded="false" aria-controls="mainnav" aria-label="メニューを開く"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="m-open" d="M4 7h16M4 12h16M4 17h16"/><path class="m-close" d="M6 6l12 12M18 6 6 18"/></svg><span>メニュー</span></button>
+      </div>
+    </div>
+  </header>
+  <script is:inline>(function(){var b=document.getElementById('menubtn'),h=document.querySelector('.site-head');if(!b)return;b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')});document.getElementById('mainnav').addEventListener('click',function(e){if(e.target.closest('a')){h.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();</script>
+  {crumbs?.length && <nav class="wrap crumbs" aria-label="パンくずリスト"><a href="/">ホーム</a>{crumbs.map((c, i) => i === crumbs.length - 1 ? <span> ／ {c.name}</span> : <span> ／ <a href={c.href}>{c.name}</a></span>)}</nav>}
+  <main id="main"><slot /></main>
+  <footer class="site-foot">
+    <div class="wrap foot-in">
+      <div><p class="logo"><img src="/favicon.svg" alt="" width="28" height="28" /><span>もしも備え</span></p><p>「もしも」の日に、いつもの暮らしを守るための備えを、落ち着いて、具体的な数字でお伝えします。</p></div>
+      <div><p class="fh">防災ガイド</p>{GUIDES.map((g) => <a href={g.href}>{g.short}</a>)}<a href="/calculator/">在宅避難・備蓄シミュレーター</a><a href="/power-simulator/">停電時の電源容量シミュレーター</a><a href="/checklists/">印刷できる防災チェックリスト</a></div>
+      <div><p class="fh">今起きているときの行動</p><a href="/playbooks/">行動ガイド一覧</a>{PLAYBOOKS.map((p) => <a href={'/playbooks/' + p.slug + '/'}>{p.short}</a>)}</div>
+      <div><p class="fh">おすすめ防災グッズ</p><a href="/gear/">防災グッズ一覧</a>{COMPARISONS.map((c) => <a href={'/gear/' + c.slug + '/'}>{c.short}の比較</a>)}</div>
+      <div><p class="fh">サイトについて</p><a href="/about/">もしも備えについて</a><a href="/disclosure/">広告・アフィリエイト表記</a><a href="/privacy/">プライバシーポリシー</a><a href="#" data-cookie-settings>Cookieの設定</a></div>
+    </div>
+    <p class="wrap fine">当サイトの情報は一般的な防災情報であり、専門的・医療的な助言に代わるものではありません。災害時は必ずお住まいの自治体・気象庁・消防などの公式情報に従ってください。<br />本サイトはアフィリエイト広告（PR）を含む場合があります。 © 2026 もしも備え</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+---
+import KitPhotos from '../../components/KitPhotos.astro';
+import Base from '../../layouts/Base.astro';
+import { GEAR, GEAR_CATS, COMPARISONS } from '../../data/gear';
+import { P, productUrl } from '../../data/products';
+const items = GEAR.map((g) => ({ ...g, p: P[g.key] })).filter((g) => g.p);
+const count = (c: string) => c === 'すべて' ? items.length : items.filter((g) => g.cat === c).length;
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'おすすめ防災グッズ一覧', inLanguage: 'ja', url: 'https://moshimosonae.com/gear/' },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: '防災グッズ 徹底比較ガイド', itemListElement: COMPARISONS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: 'https://moshimosonae.com/gear/' + c.slug + '/', name: c.h1 })) },
+];
+---
+<Base title="おすすめ防災グッズ一覧（簡易トイレ・保存水・ポータブル電源・ラジオ・カセットコンロ）" description="日本の家庭の在宅避難に本当に役立つ防災グッズを、トイレ・衛生／水・食料／電源・ライト／情報・通信／調理・寒暖／住まい・持ち出しの6カテゴリで厳選。ポータブル電源・簡易トイレ・カセットコンロ・非常食・防災ラジオ・長期保存水の徹底比較ガイドつき。" og="/og/gear.png" crumbs={[{ name: 'おすすめ防災グッズ', href: '/gear/' }]} schema={schema}>
+  <section class="wrap section gear-page" style="padding-top:24px">
+    <div class="gear-head">
+      <p class="kicker">防災グッズ</p>
+      <h1>おすすめ防災グッズ一覧</h1>
+      <p class="lede">「たくさん買う」より「家で困ることから順に備える」。在宅避難で本当に使う道具だけを、選んだ理由と一緒にまとめました。価格や在庫は日々変わるため、当サイトでは価格を掲載せず、リンク先のAmazon.co.jpでご確認いただく形にしています。</p>
+      <p class="pr-note">※このページはアフィリエイト広告（PR）を含みます。紹介する商品や順位は、広告の有無ではなく編集部の基準で選んでいます。詳しくは<a href="/disclosure/">広告・アフィリエイト表記</a>をご覧ください。</p>
+    </div>
+    <h2 id="compare">徹底比較ガイド</h2>
+    <p class="note">迷いやすい{COMPARISONS.length}つの防災グッズを、家族構成や住まい別に比較しました。</p>
+    <div class="cmp-grid">
+      {COMPARISONS.map((c) => <a class="card cmp-card" href={'/gear/' + c.slug + '/'}><span class="cmp-ico" aria-hidden="true">{c.icon}</span><span class="cat">{c.kicker}</span><span class="card-t">{c.short}のおすすめ比較</span><span class="cmp-d">{c.picks.map((p) => p.label).join('／')}</span><span class="go">比較を読む →</span></a>)}
+    </div>
+    <h2 id="list">カテゴリ別のおすすめ</h2>
+    <div class="filters" role="group" aria-label="カテゴリで絞り込む">
+      {GEAR_CATS.map((c, i) => <button type="button" class="fpill" data-f={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}<span>{count(c)}</span></button>)}
+    </div>
+    <p class="note" id="fcount" aria-live="polite"></p>
+    <ul class="gear-grid" id="geargrid">
+      {items.map((g) => <li class="gear-item" data-cat={g.cat}>
+        <div class="gi-top"><span class="gi-cat">{g.cat}</span>{g.badge && <span class={'gbadge ' + (g.badge === '迷ったらこれ' ? 'b1' : g.badge === 'コスパ重視' ? 'b2' : g.badge === 'マンション向け' ? 'b3' : 'b4')}>{g.badge}</span>}</div>
+        <p class="gi-n">{g.p.name}</p>
+        <p class="gi-s">{g.spec}</p>
+        <p class="gi-w"><b>選ぶ理由：</b>{g.why}</p>
+        {productUrl(g.p) ? <a class="btn sm az-btn" href={productUrl(g.p)} rel="sponsored noopener noreferrer" target="_blank">{g.p.asin ? 'Amazonで見る →' : 'Amazonで探す →'}</a> : <span class="az-local">ドラッグストア・スーパーで購入できます</span>}
+      </li>)}
+    </ul>
+    <p class="pcards-f">※Amazon.co.jpへのリンクです。価格・在庫・仕様はリンク先で最新の情報をご確認ください。当サイトはAmazonアソシエイト・プログラムなどのアフィリエイト広告（PR）を利用する場合があります。</p>
+    <div class="box tip"><p><strong>何から買えばいいか迷ったら：</strong>家族の人数と日数を入れるだけで、水・簡易トイレ・非常食・カセットボンベの必要量がわかる<a href="/calculator/">備蓄シミュレーター</a>と、印刷できる<a href="/checklists/">防災チェックリスト</a>から始めるのがおすすめです。</p></div>
+  </section>
+  <div class="wrap"><KitPhotos /></div>
+  <script is:inline>(function(){var ps=document.querySelectorAll('.fpill'),cs=document.querySelectorAll('#geargrid .gear-item'),n=document.getElementById('fcount');function go(f){var k=0;cs.forEach(function(c){var on=f==='すべて'||c.getAttribute('data-cat')===f;c.hidden=!on;if(on)k++});ps.forEach(function(p){p.setAttribute('aria-pressed',p.getAttribute('data-f')===f)});n.textContent=f==='すべて'?'':'「'+f+'」のグッズ '+k+'件を表示中'}ps.forEach(function(p){p.addEventListener('click',function(){go(p.getAttribute('data-f'));if(history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(p.getAttribute('data-f')))})});var h=decodeURIComponent(location.hash.slice(1));if(h&&h!=='すべて'&&h!=='compare'&&h!=='list')go(h)})();</script>
+</Base>

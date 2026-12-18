@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCards from '../../components/ProductCards.astro';
+---
+<Base title="在宅避難・備蓄シミュレーター（水・簡易トイレ・非常食・電源）" description="家族の人数・ペット・備蓄日数・住まいのタイプを選ぶだけで、飲料水（2Lペットボトル何本）、簡易トイレの回数、非常食、カセットボンベ、ポータブル電源の容量の目安がわかる無料ツールです。" og="/og/calculator.png" crumbs={[{ name: '備蓄シミュレーター', href: '/calculator/' }]} schema={[{ '@context': 'https://schema.org', '@type': 'WebApplication', name: '在宅避難・備蓄シミュレーター', inLanguage: 'ja', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' }, url: 'https://moshimosonae.com/calculator/' }]}>
+  <section class="wrap" style="padding:20px 20px 60px">
+    <p class="kicker">無料ツール</p>
+    <h1>在宅避難・備蓄シミュレーター</h1>
+    <p class="lede">家族構成と住まいを選ぶと、自宅で過ごすために必要な「水・トイレ・食事・燃料・電気」の目安を計算します。入力内容はこの端末にだけ保存されます。</p>
+    <div class="calc">
+      <form class="panel no-print" id="calc" onsubmit="return false">
+        <div class="grid2">
+          <div class="field"><label for="adults">大人（16〜64歳）</label><input type="number" id="adults" min="0" max="20" value="2" inputmode="numeric" /></div>
+          <div class="field"><label for="children">子ども（15歳以下）</label><input type="number" id="children" min="0" max="20" value="1" inputmode="numeric" /></div>
+          <div class="field"><label for="seniors">高齢者（65歳以上）</label><input type="number" id="seniors" min="0" max="20" value="0" inputmode="numeric" /></div>
+          <div class="field"><label for="pets">ペット（犬・猫）</label><input type="number" id="pets" min="0" max="10" value="0" inputmode="numeric" /></div>
+        </div>
+        <div class="field"><span class="lbl">備蓄日数</span><div class="seg"><label><input type="radio" name="days" value="3" />3日分（最低限）</label><label><input type="radio" name="days" value="7" checked />7日分（推奨）</label></div></div>
+        <div class="field"><span class="lbl">住居タイプ</span><div class="seg"><label><input type="radio" name="home" value="mansion" checked />マンション・集合住宅</label><label><input type="radio" name="home" value="house" />戸建て</label></div></div>
+        <div class="field"><span class="lbl">電気を使いたいもの</span>
+          <label class="chk"><input type="checkbox" id="fan" checked />扇風機（夏）・電気毛布（冬）</label>
+          <label class="chk"><input type="checkbox" id="medical" />医療機器（CPAP・吸引器など）</label>
+          <small>在宅酸素など命に関わる機器は、必ず主治医・機器メーカーに停電時の対応を確認してください。</small>
+        </div>
+        <button type="button" class="btn light sm" id="reset">入力をリセット</button>
+      </form>
+      <div>
+        <div class="res" id="out" aria-live="polite"></div>
+        <div class="panel alerts" id="alerts"></div>
+        <div class="btns no-print"><button type="button" class="btn" id="print">結果を印刷する</button><a class="btn ghost" href="/guides/zaitaku-hinan/">在宅避難の基本を読む</a></div>
+        <ProductCards id="calc-products" keys={['kouga-water','iris-water','bos-toilet','toilet-100','onishi-10','iwatani-stove','iwatani-gas9','jackery-1500','anker-c300','solar-panel','anker-zolo','liquid-milk','first-aid','pet-carrier']} title="計算結果に合わせたおすすめの備え（Amazon.co.jp）" lead="入力した家族構成に合わせて、目安の数量を表示しています。" />
+        <div class="box tip no-print"><p><strong>停電時の電気をもっとくわしく：</strong>冷蔵庫・電気毛布・扇風機・CPAPなど、家電ごとに使う時間を入力して必要なWh（容量）を計算できる<a href="/power-simulator/">停電時のポータブル電源・容量シミュレーター</a>もあります。</p></div>
+        <p class="note">計算の目安：飲料水＋調理用 1人1日3L（内閣府・農林水産省の目安）、ペット 1匹1日0.5L（小型〜中型の目安）、簡易トイレ 1人1日5回、食事 1人1日3食、カセットボンベ 1人1週間あたり約6本（農林水産省「災害時に備えた食品ストックガイド」）。体格・季節・持病によって必要量は変わります。</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline src="/calc.js" defer></script>
+</Base>

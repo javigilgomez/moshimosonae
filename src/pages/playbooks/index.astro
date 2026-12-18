@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PLAYBOOKS } from '../../data/playbooks';
+const desc = '地震・停電・断水・台風や豪雨・津波警報・真夏や真冬の停電・原子力災害・太陽フレアなど、今まさに起きている状況を選ぶと、最初の15分・1〜6時間後・24時間以降にやることを順番に確認できる行動ガイドです。';
+const schema = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '今起きているときの行動ガイド', inLanguage: 'ja', url: 'https://moshimosonae.com/playbooks/', description: desc, hasPart: PLAYBOOKS.map((p) => ({ '@type': 'WebPage', name: p.h1, url: 'https://moshimosonae.com/playbooks/' + p.slug + '/' })) }];
+---
+<Base title="今起きているときの行動ガイド（地震・停電・断水・台風・津波・真夏真冬の停電・原子力災害・太陽フレア）" description={desc} og="/og/playbooks.png" schema={schema} crumbs={[{ name: '今起きているときの行動ガイド', href: '/playbooks/' }]}>
+  <section class="wrap section" style="padding-top:20px;padding-bottom:56px">
+    <p class="kicker">もしもの時の行動</p>
+    <h1>今起きているときの行動ガイド</h1>
+    <p class="lede">いま起きている状況を選んでください。最初の15分・1〜6時間後・24時間以降にやることを、スマホで見ながら順番に確認できます。</p>
+    <div class="sos" role="note"><span><b>命に関わるときは、すぐに通報を：</b>救急・火事 <a class="num" href="tel:119">119</a>　事件・事故 <a class="num" href="tel:110">110</a></span><span style="font-size:.88rem">家族の安否確認は災害用伝言ダイヤル <b>171</b>・web171</span></div>
+    <h2 style="margin-top:1.2em">今、起きている状況を選ぶ</h2>
+    <div class="triage">
+      {PLAYBOOKS.map((p) => <a href={'/playbooks/' + p.slug + '/'} class={p.hot ? 'hot' : ''}><span class="tg-i" aria-hidden="true">{p.icon}</span><span class="tg-t">{p.short}</span><span class="tg-d">{p.triage}</span><span class="tg-go">行動手順を見る →</span></a>)}
+    </div>
+    <div class="box tip"><p><strong>使い方：</strong>各ページの手順はタップするとチェックが付き、この端末に保存されます。電波が弱くなる前に、ブックマークやホーム画面への追加をおすすめします。</p></div>
+    <div class="box"><p><strong>情報の確認先：</strong>気象庁（警報・キキクル・津波情報）、消防庁、お住まいの自治体の防災情報・防災行政無線。避難情報は警戒レベル1〜5で発表され、<strong>レベル4（避難指示）で危険な場所から全員避難</strong>が原則です。</p></div>
+    <div class="btns"><a class="btn" href="/guides/">事前の備えは防災ガイドで</a><a class="btn ghost" href="/calculator/">備蓄シミュレーター</a><a class="btn ghost" href="/checklists/">チェックリスト</a></div>
+  </section>
+</Base>

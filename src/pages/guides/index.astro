@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GUIDES, FILTERS, TOOLS } from '../../data/site';
+import GuideCard from '../../components/GuideCard.astro';
+import Icon from '../../components/Icon.astro';
+const count = (f: string) => f === 'すべて' ? GUIDES.length : GUIDES.filter((g) => (g.fcats || []).includes(f)).length;
+---
+<Base title={'防災ガイド一覧（全' + GUIDES.length + '本）'} description={'南海トラフ地震、在宅避難、台風・豪雨、家具の転倒防止、簡易トイレ、防災リュック、避難所の持ち物、カセットコンロ、救急箱、防災アプリ、マンション・ペット・車中泊まで。日本の家庭のための防災ガイド全' + GUIDES.length + '本。'} og="/og/guides.png" crumbs={[{ name: '防災ガイド', href: '/guides/' }]} schema={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '防災ガイド一覧', inLanguage: 'ja', url: 'https://moshimosonae.com/guides/' }]}>
+  <section class="wrap section" style="padding-top:24px">
+    <div class="idx-head">
+      <div><p class="kicker">防災ガイド</p><h1>防災ガイド一覧</h1><p class="lede">地震・台風・停電・断水のときに「家で困ること」から逆算して、全{GUIDES.length}本にまとめました。気になるテーマで絞り込めます。どれも印刷できるチェックリストつきです。</p></div>
+      <img class="idx-photo" src="/images/mansion-living-bichiku.webp" alt="日当たりのよいマンションのリビングに、飲料水の箱、LEDランタン、防災ポーチが整然と置かれている" width="1200" height="675" loading="eager" decoding="async" />
+    </div>
+    <div class="filters" role="group" aria-label="テーマで絞り込む">
+      {FILTERS.map((f, i) => <button type="button" class="fpill" data-f={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}<span>{count(f)}</span></button>)}
+    </div>
+    <p class="note" id="fcount" aria-live="polite"></p>
+    <div class="cards gcards" id="gridall">{GUIDES.map((g) => <GuideCard g={g} />)}</div>
+    <h2>無料ツール</h2>
+    <div class={"tools3" + (TOOLS.length === 4 ? " t4" : "")}>{TOOLS.map((t) => <a class="card tool-card" href={t.href}><span class="si"><Icon name={t.icon} size={26} /></span><span class="card-t">{t.t}</span><span>{t.d}</span><span class="go">使う →</span></a>)}</div>
+  </section>
+  <script is:inline>(function(){var ps=document.querySelectorAll('.fpill'),cs=document.querySelectorAll('#gridall .gcard'),n=document.getElementById('fcount');function go(f){var k=0;cs.forEach(function(c){var on=f==='すべて'||(c.getAttribute('data-fcat')||'').split('|').indexOf(f)>-1;c.hidden=!on;if(on)k++});ps.forEach(function(p){p.setAttribute('aria-pressed',p.getAttribute('data-f')===f)});n.textContent=f==='すべて'?'':'「'+f+'」のガイド '+k+'本を表示中'}ps.forEach(function(p){p.addEventListener('click',function(){go(p.getAttribute('data-f'));if(history.replaceState)history.replaceState(null,'','#'+encodeURIComponent(p.getAttribute('data-f')))})});var h=decodeURIComponent(location.hash.slice(1));if(h&&h!=='すべて')go(h)})();</script>
+</Base>
